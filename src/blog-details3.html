@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <link rel="stylesheet" href="./assets/css/output.css" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+
+
+  <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- HEADER ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+  <header class="w-screen h-[20vh]">
+
+    <div class="w-screen h-[6vh] lg:h-[8vh] bg-[#F88E20] flex justify-between">
+      <div class="form w-4/10 lg:w-9/10 bg-[#0647C5]"></div>
+
+      <div class="flex gap-4 justify-center items-center sm:justify-end sm:pr-8 w-6/10">
+
+        <div class="flex gap-2">
+          <img class="h-5.5 lg:h-7" src="./assets/images/facebook.png" alt="logo facebook">
+          <img class="h-6 lg:h-7" src="./assets/images/instagram.png" alt="logo instagram">
+        </div>
+
+
+        <div class="relative">
+
+          <button id="langBtn" class="flex items-center gap-1 cursor-pointer">
+            <img id="langFlag" class="h-6 lg:h-8 rounded-full object-cover" src="./assets/images/french.png"
+              alt="drapeau">
+            <h5 class="text-white lg:hidden" id="langTextSm">Français</h5>
+            <h4 class="text-white hidden lg:block" id="langTextLg">Français</h4>
+            <!-- Flèche -->
+            <svg id="langArrow" class="w-4 h-4 text-white transition-transform duration-300" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- Dropdown -->
+          <div id="langMenu"
+            class="absolute right-0 top-full mt-2 w-44 bg-white rounded-xl shadow-xl opacity-0 invisible transition-all duration-200 z-60">
+
+            <!-- Français -->
+            <button onclick="changerLangue('fr', 'Français', './assets/images/french.png')"
+              class="w-full flex items-center gap-3 px-4 py-3 rounded-t-xl hover:bg-gray-50 transition-colors">
+              <img src="./assets/images/french.png" class="h-6 w-6 rounded-full object-cover" alt="fr">
+              <span class="text-gray-700 text-sm font-medium">Français</span>
+            </button>
+
+            <!-- Séparateur -->
+            <div class="border-t border-gray-100 mx-3"></div>
+
+            <button onclick="changerLangue('en', 'Anglais', './assets/images/england.svg')"
+              class="w-full flex items-center gap-3 px-4 py-3 rounded-b-xl hover:bg-gray-50 transition-colors">
+              <img src="./assets/images/england.svg" class="h-6 w-6 rounded-full object-cover" alt="en">
+              <span class="text-gray-700 text-sm font-medium">Anglais</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- menu menu -->
+
+    <div class="w-screen bg-white pt-4 lg:py-1 sticky top-0 z-50 shadow-sm">
+      <div class="w-9/10 lg:w-19/20 flex mx-auto justify-between items-center">
+
+        <!-- Logo -->
+        <img class="h-16 lg:h-19" src="./assets/images/logo.png" alt="logo">
+
+        <!-- Navigation Desktop -->
+        <div class="hidden lg:flex">
+          <nav>
+            <ul class="flex gap-6 items-center">
+
+              <li>
+                <a href="./index.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                  Accueil
+                </a>
+              </li>
+
+              <li>
+                <a href="./apropos.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                  A propos
+                </a>
+              </li>
+
+              <!-- Services avec dropdown au hover -->
+              <li class="relative group">
+                <button class="flex items-center gap-1 hover:text-[#F88E20] transition-colors duration-300">
+
+                  Services
+                  <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" fill="none"
+                    stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+
+                </button>
+
+                <!-- Dropdown — s'ouvre au hover -->
+                <div
+                  class="absolute left-0 top-full mt-2 w-64 bg-white rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+
+                  <a href="./development.html"
+                    class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 rounded-t-xl transition-colors border-b border-gray-100">
+                    Développement d'application
+                  </a>
+
+                  <a href="./cybersecurity.html"
+                    class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 transition-colors border-b border-gray-100">
+                    Cybersécurité / pentest
+                  </a>
+
+                  <a href="./IA.html"
+                    class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 rounded-b-xl transition-colors">
+                    Intelligence Artificielle
+                  </a>
+
+                </div>
+              </li>
+
+              <li>
+                <a href="./porfolio.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                  PortFolio
+                </a>
+              </li>
+
+              <li>
+                <a href="./Blog.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                  Blog
+                </a>
+              </li>
+
+              <li>
+                <a href="./contact.html"><button class="btn" type="button">Contact</button></a>
+              </li>
+
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Bouton burger mobile -->
+
+        <button id="burgerBtn" class="lg:hidden text-[#0647C5] cursor-pointer">
+          <i id="burgerIcon" class="fa-solid fa-bars fa-xl"></i>
+        </button>
+
+
+      </div>
+
+      <!-- Menu Mobile — caché par défaut -->
+      <div id="mobileMenu" class="hidden lg:hidden
+              w-full bg-white
+              border-t border-gray-100
+              shadow-lg">
+
+        <ul class="flex flex-col py-4 px-6 gap-1">
+
+          <li>
+            <a href="./index.html"
+              class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+              Accueil
+            </a>
+          </li>
+
+          <li>
+            <a href="./apropos.html"
+              class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+              A propos
+            </a>
+          </li>
+
+          <!-- Services mobile avec dropdown au clic -->
+          <li>
+            <button id="servicesMobileBtn" class="w-full flex items-center justify-between
+                       py-3 text-gray-700 hover:text-[#F88E20]
+                       border-b border-gray-100 transition-colors">
+              Services
+              <svg id="servicesMobileArrow" class="w-4 h-4 transition-transform duration-300" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Sous-menu Services mobile -->
+            <div id="servicesMobileMenu" class="hidden flex-col pl-4 py-2 gap-1">
+              <a href="./development.html"
+                class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors border-b border-gray-50">
+                Développement d'application
+              </a>
+              <a href="./cybersecurity.html"
+                class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors border-b border-gray-50">
+                Cybersécurité / pentest
+              </a>
+              <a href="./IA.html" class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors">
+                Intelligence Artificielle
+              </a>
+            </div>
+          </li>
+
+          <li>
+            <a href="./porfolio.html"
+              class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+              PortFolio
+            </a>
+          </li>
+
+          <li>
+            <a href="./Blog.html"
+              class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+              Blog
+            </a>
+          </li>
+
+          <li class="pt-2">
+            <a href="./contact.html"><button class="btn w-full" type="button">Contact</button></a>
+          </li>
+
+        </ul>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!------------------------------------------------------------------------------>
+  <!---------------------------------BLOG------------------------------>
+  <!------------------------------------------------------------------------------>
+
+  <section
+    class="h-[50vh] max-xl:h-[20vh] max-md:h-[40vh] w-full bg-[url('../images/BLOG.jpg')] bg-no-repeat bg-cover bg-center max-md:bg-position-[left_center] overflow-hidden flex relative">
+    <div
+      class="flex text-justify text-white items-center px-20 pt-15.25 pb-30 max-xl:py-5 max-md:py-10 max-xl:mx-auto max-md:px-5">
+      <div class="flex flex-col gap-12.5 max-xl:gap-4 max-lg:font-medium">
+        <h1 class="uppercase text-5xl max-xl:text-3xl max-md:text-nowrap">
+          blog-details
+        </h1>
+
+        <div class="flex items-center gap-5 text-white max-xl:flex-col max-xl:gap-1">
+          <div>
+            <a href="index.html">Accueil</a>
+          </div>
+
+          <div class="flex">
+            <img src="./assets/images/arrow-left.png" alt="" class="max-xl:w-5" />
+            <img src="./assets/images/arrow-left.png" alt="" class="max-xl:w-5" />
+            <img src="./assets/images/arrow-left.png" alt="" class="max-xl:w-5" />
+          </div>
+
+          <div class="uppercase text-lg tracking-tight">
+            <a href="blog.html">blog</a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!------------------------------------------------------------------------------>
+  <!---------------------------------BLOG-DETAILS------------------------------>
+  <!------------------------------------------------------------------------------>
+
+  <section class="blog-details w-9/10 mx-auto flex flex-col gap-7.5 py-10 px-5 overflow-hidden">
+    <div class="overflow-hidden">
+      <img src="./assets/images/blog3.png" alt="" class="object-cover rounded-lg w-full h-150" />
+    </div>
+
+    <h2 class="text-2xl font-bold uppercase mt-6">
+      ATTAQUES ZERO-DAY : LES FAILLES INCONNUES QUI NOUS MENACENT
+    </h2>
+
+    <div
+      class="grid grid-cols-2 gap-4 mx-auto overflow-hidden text-[14px] leading[1.8px] text-[#333] max-md:grid-cols-1 *:leading-5">
+      <div class="text-justify [&_p]:mb-5">
+        <p>
+          Dans le monde numérique hyperconnecté d'aujourd'hui, la sécurité est
+          une course constante entre les développeurs qui créent des logiciels
+          et les cybercriminels qui cherchent à les exploiter. Au cœur de
+          cette bataille se trouvent les
+          <strong>attaques zero-day</strong>, un type de menace
+          particulièrement insidieux qui exploite des vulnérabilités
+          logicielles encore inconnues des éditeurs et, par conséquent, sans
+          correctif disponible. Le terme "zero-day" fait référence au "jour
+          zéro" où la vulnérabilité est découverte, et où il n'y a eu "aucun
+          jour" pour les développeurs pour y remédier.
+        </p>
+        <p>Qu'est-ce qu'une Vulnérabilité Zero-Day ?</p>
+        <p>
+          Imaginez un château fort dont les architectes n'ont jamais remarqué
+          une petite porte dérobée. Une vulnérabilité zero-day est cette porte
+          secrète dans un logiciel. C'est une faille de sécurité qui existe
+          dans un programme, un système d'exploitation ou un matériel, mais
+          qui n'a pas encore été rendue publique. Les cybercriminels, une fois
+          qu'ils découvrent cette faille, peuvent l'exploiter pour lancer des
+          attaques avant même que l'éditeur du logiciel n'en ait connaissance.
+        </p>
+        <p>Comment Fonctionnent les Attaques Zero-Day ?</p>
+        <p>
+          Le scénario typique d'une attaque zero-day se déroule en plusieurs
+          étapes :
+        </p>
+        <p>
+          <strong>Découverte de la faille :</strong> Un acteur malveillant,
+          souvent une équipe de cybercriminels hautement qualifiés ou un
+          État-nation, identifie une vulnérabilité jusque-là inconnue dans un
+          logiciel largement utilisé.
+        </p>
+        <p>
+          <strong>Développement de l'exploit :</strong> Ils créent ensuite un
+          "exploit", c'est-à-dire un code ou un ensemble d'instructions qui
+          tire parti de cette vulnérabilité pour obtenir un accès non
+          autorisé, exécuter du code à distance, ou perturber le
+          fonctionnement du système.
+        </p>
+        <p>
+          <strong>Lancement de l'attaque :</strong> L'exploit est déployé,
+          souvent via des courriels de phishing, des sites web compromis, ou
+          des logiciels malveillants, ciblant des individus ou des
+          organisations spécifiques.
+        </p>
+        <p>
+          <strong>Exploitation de l'ignorance :</strong> L'attaque réussit
+          parce que les systèmes ciblés n'ont pas de correctif pour la
+          vulnérabilité, et les solutions de sécurité traditionnelles peuvent
+          avoir du mal à la détecter car elle est nouvelle et non répertoriée.
+        </p>
+        <p>Pourquoi les Attaques Zero-Day sont-elles si Dangereuses ?</p>
+        <p>
+          Le danger principal des attaques zero-day réside dans leur
+          <strong>nature furtive et imprévisible</strong>. Puisqu'elles
+          exploitent des failles inconnues, les organisations n'ont pas le
+          temps de se préparer ou de déployer des correctifs. Cela les rend
+          particulièrement attrayantes pour les cybercriminels qui cherchent à
+          s'introduire discrètement dans des systèmes hautement sécurisés. Les
+          conséquences peuvent être
+        </p>
+      </div>
+
+      <div class="text-justify [&_p]:mb-5">
+        <p>
+          dévastatrices : vol de données sensibles, espionnage industriel ou
+          étatique, sabotage d'infrastructures critiques, et rançongiciels.
+        </p>
+        <p>
+          Des exemples notables incluent l'attaque Stuxnet qui a ciblé les
+          installations nucléaires iraniennes, utilisant plusieurs
+          vulnérabilités zero-day, ou les exploits découverts et utilisés par
+          des groupes de renseignement pour des opérations de
+          cyber-espionnage.
+        </p>
+        <p>Comment se Protéger des Attaques Zero-Day ?</p>
+        <p>
+          Face à une menace aussi évasive, une protection à 100 % est
+          illusoire. Cependant, il existe des stratégies que les individus et
+          les organisations peuvent adopter pour minimiser les risques :
+        </p>
+        <p>
+          <strong>Mises à jour régulières :</strong> Bien que les mises à jour
+          ne protègent pas contre les zero-day <i>avant</i> leur découverte,
+          elles sont cruciales pour corriger les vulnérabilités
+          <i>connues</i>. Appliquez les correctifs dès qu'ils sont
+          disponibles.
+        </p>
+        <p>
+          <strong>Solutions de sécurité avancées :</strong> Investissez dans
+          des solutions de sécurité de nouvelle génération qui utilisent
+          l'intelligence artificielle et l'apprentissage automatique pour
+          détecter les comportements anormaux, plutôt que de se fier
+          uniquement aux signatures de menaces connues.
+        </p>
+        <p>
+          <strong>Segmentation du réseau :</strong> Isoler les parties
+          critiques de votre réseau peut limiter la propagation d'une attaque
+          zero-day si une section est compromise.
+        </p>
+        <p>
+          <strong>Principes de moindre privilège :</strong> Assurez-vous que
+          les utilisateurs et les applications n'ont accès qu'aux ressources
+          strictement nécessaires à leurs fonctions.
+        </p>
+        <p>
+          <strong>Sensibilisation et formation des employés :</strong> La
+          vigilance humaine reste une première ligne de défense essentielle.
+          Les employés doivent être formés pour reconnaître les tentatives de
+          phishing et les signes d'activités suspectes.
+        </p>
+        <p>
+          <strong>Veille de sécurité proactive :</strong> Les entreprises
+          devraient surveiller activement les menaces et les rapports de
+          vulnérabilités pour réagir rapidement.
+        </p>
+        <p>
+          <strong>Plans de réponse aux incidents :</strong> Avoir un plan
+          solide en place pour réagir rapidement en cas d'incident peut
+          limiter les dégâts d'une attaque zero-day.
+        </p>
+        <p>
+          Les attaques zero-day représentent un défi constant dans le paysage
+          de la cybersécurité. Elles nous rappellent l'importance d'une
+          approche multicouche de la défense et d'une vigilance continue. En
+          combinant technologies avancées et bonnes pratiques, nous pouvons
+          espérer réduire l'impact de ces failles inconnues et renforcer notre
+          résilience face aux menaces numériques les plus sophistiquées.
+        </p>
+      </div>
+    </div>
+
+    <div class="button-wrapper w-full flex justify-end">
+      <a href="#" class="blog-button bg-[#F88E20] text-white text-center px-6.25 py-2.5 rounded-sm">Consulter les autres
+        Articles ></a>
+    </div>
+  </section>
+
+  <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- FOOTER  ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+
+  <footer class=" h-full w-screen relative flex flex-col bg-[url('../images/footer.png')] bg-cover">
+
+    <div class="w-9/10 mx-auto grid lg:grid-cols-[2fr_1fr_1fr] gap-10 pt-10 items-center relative z-10">
+
+      <div class="space-y-5 relative">
+        <img src="./assets/images/logoblanc.png" alt="Maisoft logo" class="h-40 w-40 object-containe" />
+
+        <p class="leading-7 text-white text-lg">
+          Maisoft est une entreprise tech spécialisée dans la création de
+          solutions <br> digitales innovantes, la cybersécurité offensive et
+          l'intelligence <br> artificielle. Nous accompagnons les entreprises dans
+          leur <br> transformation numérique.
+        </p>
+
+      </div>
+
+      <div class="justify-self-center max-lg:justify-self-start">
+        <h3 class="text-xl text-nowrap text-white font-medium mb-4 mt-12">
+          Liens Rapides
+        </h3>
+        <ul class="font-medium text-white space-y-2 *:hover:text-[#F88E20] transition-colors ease-in-out duration-300">
+          <li><a href="./index.html">Acceuil</a></li>
+          <li><a href="./apropos.html">A propos</a></li>
+          <li><a href="./Blog.html">Blog</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col justify-start gap-5 mt-15 ">
+        <h3 class="text-xl text-white font-medium self-start">Newsletter</h3>
+        <p class="text-white font-normal text-lg leading-[1.6] text-justify">
+          Inscrivez-vous à notre liste de diffusion pour obtenir les dernières
+          mises à jour et offres.
+        </p>
+        <div class="relative flex flex-col lg:flex-row">
+          <input type="email" placeholder="Entrez votre adresse mail"
+            class="w-77 rounded-[5px] border border-[#627AA9] bg-[#1E4184] px-7 py-3.5 text-[#BCC6DA] outline-none text-xl relative" />
+          <div
+            class="bg-[#F28719] absolute right-0 top-0 h-full w-16 flex items-center justify-center rounded-r-[5px] cursor-pointer">
+            <i class="fa-solid fa-paper-plane absolute" style="color: white; font-size: 1.5rem"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="flex flex-col max-lg:items-start lg:flex-row lg:justify-between border-t-2 border-white mt-10 pt-5 lg:px-20 gap-5 text-center max-lg:px-5 relative z-10">
+
+      <div class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4">
+        <img src="./assets/images/gg_phone.png" alt="phone"
+          class="lg:h-14 lg:w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center" />
+        <span class="text-white text-lg font-semibold max-sm:text-sm">+237 656 33 87 56 | +237 691 80 66
+          17</span>
+      </div>
+      <div class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4">
+        <img src="./assets/images/material-symbols_mail.png" alt="mail"
+          class="h-14 w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center" />
+        <span class="text-white text-lg font-semibold max-sm:text-sm">contact@maisoft-group.com</span>
+      </div>
+      <div class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4">
+        <img src="./assets/images/bxs_map.png" alt="map"
+          class="h-14 w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center" />
+        <span class="text-white text-lg font-semibold max-sm:text-sm">Cameroun Douala Bonamouassadi -
+          sable</span>
+      </div>
+    </div>
+
+    <div class="bg-[#F57C00] z-5 relative p-7 mt-18">
+      <h4 class="text-white font-semibold text-center tracking-tight max-lg:text-sm">
+        © 2021 - 2026 MAISOFT - GROUP. Tous droits réservés | Design By
+        Maisoft.
+      </h4>
+    </div>
+
+    <div class="absolute w-100% h-100% bg-black opacity-30 top-0 left-0 bottom-0 right-0"></div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+    integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script src="./assets/js/index.js"></script>
+
+
+</body>
+
+</html>

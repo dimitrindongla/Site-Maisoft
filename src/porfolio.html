@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porfolio</title>
+  <link rel="stylesheet" href="./assets/css/output.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<style>
+  .project-card {
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .page-btn {
+    width: 66px;
+    height: 66px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    border: 1.5px solid #e2e8f0;
+    color: #0647c5;
+    margin-bottom: 2rem;
+  }
+
+  .page-btn:hover,
+  .page-btn.active {
+    background: #0647c5;
+    border-color: #0647c5;
+    color: white;
+  }
+
+  .projet-card:hover img [style*="opacity: 0"] {
+    opacity: 1 !important;
+  }
+</style>
+
+
+
+<!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- HEADER ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+<header class="w-screen h-[20vh]">
+
+  <div class="w-screen h-[6vh] lg:h-[8vh] bg-[#F88E20] flex justify-between">
+    <div class="form w-4/10 lg:w-9/10 bg-[#0647C5]"></div>
+
+    <div class="flex gap-4 justify-center items-center sm:justify-end sm:pr-8 w-6/10">
+
+      <div class="flex gap-2">
+        <img class="h-5.5 lg:h-7" src="./assets/images/facebook.png" alt="logo facebook">
+        <img class="h-6 lg:h-7" src="./assets/images/instagram.png" alt="logo instagram">
+      </div>
+
+
+      <div class="relative">
+
+        <button id="langBtn" class="flex items-center gap-1 cursor-pointer">
+          <img id="langFlag" class="h-6 lg:h-8 rounded-full object-cover" src="./assets/images/french.png"
+            alt="drapeau">
+          <h5 class="text-white lg:hidden" id="langTextSm">Français</h5>
+          <h4 class="text-white hidden lg:block" id="langTextLg">Français</h4>
+          <!-- Flèche -->
+          <svg id="langArrow" class="w-4 h-4 text-white transition-transform duration-300" fill="none"
+            stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Dropdown -->
+        <div id="langMenu"
+          class="absolute right-0 top-full mt-2 w-44 bg-white rounded-xl shadow-xl opacity-0 invisible transition-all duration-200 z-60">
+
+          <!-- Français -->
+          <button onclick="changerLangue('fr', 'Français', './assets/images/french.png')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-t-xl hover:bg-gray-50 transition-colors">
+            <img src="./assets/images/french.png" class="h-6 w-6 rounded-full object-cover" alt="fr">
+            <span class="text-gray-700 text-sm font-medium">Français</span>
+          </button>
+
+          <!-- Séparateur -->
+          <div class="border-t border-gray-100 mx-3"></div>
+
+          <button onclick="changerLangue('en', 'Anglais', './assets/images/england.svg')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-b-xl hover:bg-gray-50 transition-colors">
+            <img src="./assets/images/england.svg" class="h-6 w-6 rounded-full object-cover" alt="en">
+            <span class="text-gray-700 text-sm font-medium">Anglais</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- menu menu -->
+
+  <div class="w-screen bg-white pt-4 lg:py-1 sticky top-0 z-50 shadow-sm">
+    <div class="w-9/10 lg:w-19/20 flex mx-auto justify-between items-center">
+
+      <!-- Logo -->
+      <img class="h-16 lg:h-19" src="./assets/images/logo.png" alt="logo">
+
+      <!-- Navigation Desktop -->
+      <div class="hidden lg:flex">
+        <nav>
+          <ul class="flex gap-6 items-center">
+
+            <li>
+              <a href="./index.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                Accueil
+              </a>
+            </li>
+
+            <li>
+              <a href="./apropos.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                A propos
+              </a>
+            </li>
+
+            <!-- Services avec dropdown au hover -->
+            <li class="relative group">
+              <button class="flex items-center gap-1 hover:text-[#F88E20] transition-colors duration-300">
+
+                Services
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+
+              </button>
+
+              <!-- Dropdown — s'ouvre au hover -->
+              <div
+                class="absolute left-0 top-full mt-2 w-64 bg-white rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+
+                <a href="./development.html"
+                  class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 rounded-t-xl transition-colors border-b border-gray-100">
+                  Développement d'application
+                </a>
+
+                <a href="./cybersecurity.html"
+                  class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 transition-colors border-b border-gray-100">
+                  Cybersécurité / pentest
+                </a>
+
+                <a href="./IA.html"
+                  class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 rounded-b-xl transition-colors">
+                  Intelligence Artificielle
+                </a>
+
+              </div>
+            </li>
+
+            <li>
+              <a href="./porfolio.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                PortFolio
+              </a>
+            </li>
+
+            <li>
+              <a href="./Blog.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                Blog
+              </a>
+            </li>
+
+            <li>
+              <a href="./contact.html"><button class="btn" type="button">Contact</button></a>
+            </li>
+
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Bouton burger mobile -->
+
+      <button id="burgerBtn" class="lg:hidden text-[#0647C5] cursor-pointer">
+        <i id="burgerIcon" class="fa-solid fa-bars fa-xl"></i>
+      </button>
+
+
+    </div>
+
+    <!-- Menu Mobile — caché par défaut -->
+    <div id="mobileMenu" class="hidden lg:hidden
+              w-full bg-white
+              border-t border-gray-100
+              shadow-lg">
+
+      <ul class="flex flex-col py-4 px-6 gap-1">
+
+        <li>
+          <a href="./index.html"
+            class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+            Accueil
+          </a>
+        </li>
+
+        <li>
+          <a href="./apropos.html"
+            class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+            A propos
+          </a>
+        </li>
+
+        <!-- Services mobile avec dropdown au clic -->
+        <li>
+          <button id="servicesMobileBtn" class="w-full flex items-center justify-between
+                       py-3 text-gray-700 hover:text-[#F88E20]
+                       border-b border-gray-100 transition-colors">
+            Services
+            <svg id="servicesMobileArrow" class="w-4 h-4 transition-transform duration-300" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- Sous-menu Services mobile -->
+          <div id="servicesMobileMenu" class="hidden flex-col pl-4 py-2 gap-1">
+            <a href="./development.html"
+              class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors border-b border-gray-50">
+              Développement d'application
+            </a>
+            <a href="./cybersecurity.html"
+              class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors border-b border-gray-50">
+              Cybersécurité / pentest
+            </a>
+            <a href="./IA.html" class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors">
+              Intelligence Artificielle
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <a href="./porfolio.html"
+            class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+            PortFolio
+          </a>
+        </li>
+
+        <li>
+          <a href="./Blog.html"
+            class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+            Blog
+          </a>
+        </li>
+
+        <li class="pt-2">
+          <a href="./contact.html"><button class="btn w-full" type="button">Contact</button></a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<!-- *******************************************************************************************************************************************************
+                *******************************************************************************************************************************************************
+                **********************************************************PREMIERE SECTION*****************************************************************************
+                *******************************************************************************************************************************************************
+                ******************************************************************************************************************************************************* -->
+
+
+
+
+<section class=" max-w-full max-lg:h-[60vh] lg:h-[70vh] px-20 pt-15 pb-30 text-white" style="
+        background: url(./assets/images/portfolio.jpg) no-repeat center center;
+        background-size: cover;
+      ">
+
+  <div class="flex flex-col gap-10 lg:gap-6 max-lg:items-center">
+
+    <h2 class="uppercase tracking-tight lg:text-5xl max-lg:hidden leading-15 font-medium">
+      Portfolio
+    </h2>
+
+    <h2 class="uppercase tracking-tight text-3xl text-center lg:hidden leading-8 font-medium w-4/5">
+      Portfolio
+    </h2>
+
+    <div class="flex">
+      <img src="./assets/images/arrow-left.png" alt="arrow left" />
+      <img src="./assets/images/arrow-left.png" alt="arrow left" />
+      <img src="./assets/images/arrow-left.png" alt="arrow left" />
+    </div>
+
+    <div class="flex max-lg:justify-center max-lg:items-center gap-5 max-sm:flex-col">
+      <a href="./index.html" class="font-semibold">Accueil</a>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="py-10 px-5 text-center w-full sm:py-20">
+  <h2 class="uppercase font-medium max-sm:text-[20px]">nos realisations</h2>
+  <div class="flex gap-2 justify-center" style="margin-bottom: 20px">
+    <span class="h-1.25 bg-[#0647C5] w-35 max-sm:h-1 max-sm:w-20"></span>
+    <span class="h-1.25 bg-[#F88E20] w-35 max-sm:h-1 max-sm:w-20"></span>
+    <span class="h-1.25 bg-[#0647C5] w-35 max-sm:h-1 max-sm:w-20"></span>
+  </div>
+
+  <p class="max-w-300 mb-10 font-medium text-[#414141] lg:mx-25" style="">
+    De la conception d’applications sur mesure aux missions de Red Teaming,
+    nos réalisations témoignent de notre savoir-faire et de notre engagement
+    pour la performance.
+  </p>
+
+  <div class="pag1 flex gap-4 text-center justify-center cursor-pointer font-medium max-sm:flex-col max-sm:text-left">
+    <div class="border rounded-md text-white" style="border-color: #868686; padding: 13px; background: #0850dd">
+      Tous Nos Projets
+    </div>
+    <div class="border rounded-md text-[#414141]" style="border-color: #868686; padding: 13px">
+      Projets développement
+    </div>
+    <div class="border rounded-md text-[#414141]" style="border-color: #868686; padding: 13px">
+      projets Cybersécurité
+    </div>
+  </div>
+
+  <div class="grid px-15 gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+    style="display: grid; margin: 20px auto; padding: 0 60px">
+    <div class="block projet-card" style="opacity: 1; transform: translateY(0)">
+      <div>
+        <img src="./assets/images/reklam.png" alt="picture1" style="
+                position: relative;
+                overflow: hidden;
+                border-radius: 5px;
+                z-index: 1;
+              " />
+
+        <div class="flex items-center absolute right-0 bottom-0 top-0 left-0 z-5" style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: opacity 0.4s ease;
+              ">
+          <span class="" style="text-align: center; color: white; padding: 0 10px">MYREKLAM</span>
+        </div>
+        <div class="font-bold border-b" style="
+                font-size: 18px;
+                padding-top: 15px;
+                border-bottom: 0.5px solid #bebebe;
+              ">
+          MYREKLAM
+        </div>
+        <div class="font-medium text-center py-6.5" style="
+                color: #414141;
+                font-size: 14px;
+                border-bottom: 0.5px solid #bebebe;
+                padding: 26px 0;
+              ">
+          MYREKLAM est une plateforme digitale française qui récompense le
+          bouche-à-oreille. Les utilisateurs peuvent publier des annonces de
+          bons plans, formations et événements autour d'eux. Chaque
+          publication utile et vérifiée est valorisée par un système de
+          récompenses exclusives. Plus un utilisateur partage de bonnes
+          adresses, plus il cumule d'avantages et de gains.
+        </div>
+      </div>
+    </div>
+    <div class="block projet-card" style="opacity: 1; transform: translateY(0)">
+      <div>
+        <img src="./assets/images/kenane.png" alt="picture1" style="
+                position: relative;
+                overflow: hidden;
+                border-radius: 5px;
+                z-index: 1;
+              " />
+
+        <div class="flex items-center absolute right-0 bottom-0 top-0 left-0 z-5" style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: opacity 0.4s ease;
+              ">
+          <span class="" style="text-align: center; color: white; padding: 0 10px">KENANE</span>
+        </div>
+        <div class="font-bold border-b" style="
+                font-size: 18px;
+                padding-top: 15px;
+                border-bottom: 0.5px solid #bebebe;
+              ">
+          KENANE CAA
+        </div>
+        <div class="font-medium text-center py-6.5" style="
+                color: #414141;
+                font-size: 14px;
+                border-bottom: 0.5px solid #bebebe;
+                padding: 26px 0;
+              ">
+          KENANE CAA est une application mobile de communication alternative
+          conçue pour faciliter l'expression des personnes autistes
+          non-verbales. L'application propose une interface visuelle
+          intuitive basée sur des pictogrammes, permettant aux utilisateurs
+          de construire des phrases et de les vocaliser en quelques clics.
+          Ce projet allie performance technique et engagement social.
+        </div>
+      </div>
+    </div>
+    <div class="block projet-card" style="opacity: 1; transform: translateY(0)">
+      <div>
+        <img src="./assets/images/digi.png" alt="picture1" style="
+                position: relative;
+                overflow: hidden;
+                border-radius: 5px;
+                z-index: 1;
+              " />
+
+        <div class="flex items-center absolute right-0 bottom-0 top-0 left-0 z-5" style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: opacity 0.4s ease;
+              ">
+          <span class="" style="text-align: center; color: white; padding: 0 10px">DIGISMS</span>
+        </div>
+        <div class="font-bold border-b" style="
+                font-size: 18px;
+                padding-top: 15px;
+                border-bottom: 0.5px solid #bebebe;
+              ">
+          DIGISMS
+        </div>
+        <div class="font-medium text-center py-6.5" style="
+                color: #414141;
+                font-size: 14px;
+                border-bottom: 0.5px solid #bebebe;
+                padding: 26px 0;
+              ">
+          DIGISMS est une application mobile de marketing stratégique que
+          j'ai conçue pour permettre aux commerciaux et TPE de gérer leurs
+          campagnes SMS directement depuis un smartphone. L'application
+          intègre un système de gestion de contacts, une interface de
+          création de campagnes personnalisées et un suivi des statistiques
+          d'envoi en temps réel.
+        </div>
+      </div>
+    </div>
+    <div class="block projet-card" style="opacity: 1; transform: translateY(0)">
+      <div>
+        <img src="./assets/images/i9.png" alt="picture1" style="
+                position: relative;
+                overflow: hidden;
+                border-radius: 5px;
+                z-index: 1;
+              " />
+
+        <div class="flex items-center absolute right-0 bottom-0 top-0 left-0 z-5" style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: opacity 0.4s ease;
+              ">
+          <span class="" style="text-align: center; color: white; padding: 0 10px">MUSTKNOW</span>
+        </div>
+        <div class="font-bold border-b" style="
+                font-size: 18px;
+                padding-top: 15px;
+                border-bottom: 0.5px solid #bebebe;
+              ">
+          MUSTKNOW
+        </div>
+        <div class="font-medium text-center py-6.5" style="
+                color: #414141;
+                font-size: 14px;
+                border-bottom: 0.5px solid #bebebe;
+                padding: 26px 0;
+              ">
+          Mustknow est une application mobile de quiz interactifs et
+          ludiques, conçue pour enrichir vos connaissances au quotidien.
+          Elle propose une grande variété de sujets, des plus généraux aux
+          plus spécifiques, pour permettre à chacun de s'amuser tout en
+          apprenant.
+        </div>
+      </div>
+    </div>
+    <div class="block projet-card" style="opacity: 1; transform: translateY(0)">
+      <div>
+        <img src="./assets/images/i3.png" alt="picture1" style="
+                position: relative;
+                overflow: hidden;
+                border-radius: 5px;
+                z-index: 1;
+              " />
+
+        <div class="flex items-center absolute right-0 bottom-0 top-0 left-0 z-5" style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: opacity 0.4s ease;
+              ">
+          <span class="" style="text-align: center; color: white; padding: 0 10px">EN CAS D'URGENCE</span>
+        </div>
+        <div class="font-bold border-b" style="
+                font-size: 18px;
+                padding-top: 15px;
+                border-bottom: 0.5px solid #bebebe;
+              ">
+          EN CAS D'URGENCE
+        </div>
+        <div class="font-medium text-center py-6.5" style="
+                color: #414141;
+                font-size: 14px;
+                border-bottom: 0.5px solid #bebebe;
+                padding: 26px 0;
+              ">
+          En cas d’urgence est une application mobile conçue pour vous
+          protéger en situation critique. Elle permet de retrouver
+          rapidement les contacts de vos proches et des informations
+          médicales vitales. Grâce à des fonctionnalités de recherche par
+          nom, numéro ou reconnaissance faciale.
+        </div>
+      </div>
+    </div>
+    <div class="block projet-card" style="opacity: 1; transform: translateY(0)">
+      <div>
+        <img src="./assets/images/i4.png" alt="picture1" style="
+                position: relative;
+                overflow: hidden;
+                border-radius: 5px;
+                z-index: 1;
+              " />
+
+        <div class="flex items-center absolute right-0 bottom-0 top-0 left-0 z-5" style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: opacity 0.4s ease;
+              ">
+          <span class="" style="text-align: center; color: white; padding: 0 10px">INDEPWEB</span>
+        </div>
+        <div class="font-bold border-b" style="
+                font-size: 18px;
+                padding-top: 15px;
+                border-bottom: 0.5px solid #bebebe;
+              ">
+          INDEPWEB
+        </div>
+        <div class="font-medium text-center py-6.5" style="
+                color: #414141;
+                font-size: 14px;
+                border-bottom: 0.5px solid #bebebe;
+                padding: 26px 0;
+              ">
+          INDEPWEB est une plateforme conçue pour les freelances et les
+          indépendants. Elle leur permet de présenter leurs services à une
+          clientèle élargie. L'outil met en relation les professionnels et
+          les entreprises à la recherche de compétences spécifiques pour
+          leurs projets.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex items-center justify-center gap-2 mt-14 reveal">
+    <button class="page-btn active">1</button>
+    <button class="page-btn">2</button>
+    <button class="page-btn">3</button>
+    <button class="page-btn">4</button>
+    <button class="page-btn">5</button>
+    <button class="page-btn">6</button>
+    <button class="page-btn">Suiv</button>
+  </div>
+</section>
+
+
+<!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- FOOTER  ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+
+<footer class=" h-full w-screen relative flex flex-col bg-[url('../images/footer.png')] bg-cover">
+
+  <div class="w-9/10 mx-auto grid lg:grid-cols-[2fr_1fr_1fr] gap-10 pt-10 items-center relative z-10">
+
+    <div class="space-y-5 relative">
+      <img src="./assets/images/logoblanc.png" alt="Maisoft logo" class="h-40 w-40 object-containe" />
+
+      <p class="leading-7 text-white text-lg">
+        Maisoft est une entreprise tech spécialisée dans la création de
+        solutions <br> digitales innovantes, la cybersécurité offensive et
+        l'intelligence <br> artificielle. Nous accompagnons les entreprises dans
+        leur <br> transformation numérique.
+      </p>
+
+    </div>
+
+    <div class="justify-self-center max-lg:justify-self-start">
+      <h3 class="text-xl text-nowrap text-white font-medium mb-4 mt-12">
+        Liens Rapides
+      </h3>
+      <ul class="font-medium text-white space-y-2 *:hover:text-[#F88E20] transition-colors ease-in-out duration-300">
+        <li><a href="./index.html">Acceuil</a></li>
+        <li><a href="./apropos.html">A propos</a></li>
+        <li><a href="./Blog.html">Blog</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="flex flex-col justify-start gap-5 mt-15 ">
+      <h3 class="text-xl text-white font-medium self-start">Newsletter</h3>
+      <p class="text-white font-normal text-lg leading-[1.6] text-justify">
+        Inscrivez-vous à notre liste de diffusion pour obtenir les dernières
+        mises à jour et offres.
+      </p>
+      <div class="relative flex flex-col lg:flex-row">
+        <input type="email" placeholder="Entrez votre adresse mail"
+          class="w-77 rounded-[5px] border border-[#627AA9] bg-[#1E4184] px-7 py-3.5 text-[#BCC6DA] outline-none text-xl relative" />
+        <div
+          class="bg-[#F28719] absolute right-0 top-0 h-full w-16 flex items-center justify-center rounded-r-[5px] cursor-pointer">
+          <i class="fa-solid fa-paper-plane absolute" style="color: white; font-size: 1.5rem"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="flex flex-col max-lg:items-start lg:flex-row lg:justify-between border-t-2 border-white mt-10 pt-5 lg:px-20 gap-5 text-center max-lg:px-5 relative z-10">
+
+    <div class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4">
+      <img src="./assets/images/gg_phone.png" alt="phone"
+        class="lg:h-14 lg:w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center" />
+      <span class="text-white text-lg font-semibold max-sm:text-sm">+237 656 33 87 56 | +237 691 80 66
+        17</span>
+    </div>
+    <div class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4">
+      <img src="./assets/images/material-symbols_mail.png" alt="mail"
+        class="h-14 w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center" />
+      <span class="text-white text-lg font-semibold max-sm:text-sm">contact@maisoft-group.com</span>
+    </div>
+    <div class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4">
+      <img src="./assets/images/bxs_map.png" alt="map"
+        class="h-14 w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center" />
+      <span class="text-white text-lg font-semibold max-sm:text-sm">Cameroun Douala Bonamouassadi -
+        sable</span>
+    </div>
+  </div>
+
+  <div class="bg-[#F57C00] z-5 relative p-7 mt-18">
+    <h4 class="text-white font-semibold text-center tracking-tight max-lg:text-sm">
+      © 2021 - 2026 MAISOFT - GROUP. Tous droits réservés | Design By
+      Maisoft.
+    </h4>
+  </div>
+
+  <div class="absolute w-100% h-100% bg-black opacity-30 top-0 left-0 bottom-0 right-0"></div>
+</footer>
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+
+<script src="./assets/js/index.js"></script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+  integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+  crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script>
+  document.querySelectorAll(".page-btn").forEach((btn) => {
+    if (!btn.querySelector("i")) {
+      btn.addEventListener("click", () => {
+        document
+          .querySelectorAll(".page-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    }
+  });
+</script>
+</body>
+
+</html>

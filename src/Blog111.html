@@ -1,0 +1,1911 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog</title>
+    <link rel="stylesheet" href="./assets/css/output.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+
+  <body>
+    <style>
+      .blog-card {
+        position: relative;
+        transition:
+          box-shadow 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .blog-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 8px;
+        background: linear-gradient(90deg, #0954e6, #f88e20, #033a7d);
+        border-radius: 0 0 10px 10px;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.35s ease;
+      }
+
+      .blog-card:hover::after {
+        transform: scaleX(1);
+      }
+
+      .blog-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .page-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: all 0.2s;
+        border: 1.5px solid #e2e8f0;
+        color: #64748b;
+      }
+
+      .page-btn:hover,
+      .page-btn.active {
+        background: #0647c5;
+        border-color: #0647c5;
+        color: white;
+      }
+    </style>
+
+    <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- HEADER ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+    <header class="w-screen h-[20vh]">
+      <div
+        class="w-screen h-[6vh] lg:h-[8vh] bg-[#F88E20] flex justify-between"
+      >
+        <div class="form w-4/10 lg:w-9/10 bg-[#0647C5]"></div>
+
+        <div
+          class="flex gap-4 justify-center items-center sm:justify-end sm:pr-8 w-6/10"
+        >
+          <div class="flex gap-2">
+            <img
+              class="h-5.5 lg:h-7"
+              src="./assets/images/facebook.png"
+              alt="logo facebook"
+            />
+            <img
+              class="h-6 lg:h-7"
+              src="./assets/images/instagram.png"
+              alt="logo instagram"
+            />
+          </div>
+
+          <div class="relative">
+            <button id="langBtn" class="flex items-center gap-1 cursor-pointer">
+              <img
+                id="langFlag"
+                class="h-6 lg:h-8 rounded-full object-cover"
+                src="./assets/images/french.png"
+                alt="drapeau"
+              />
+              <h5 class="text-white lg:hidden" id="langTextSm">Français</h5>
+              <h4 class="text-white hidden lg:block" id="langTextLg">
+                Français
+              </h4>
+              <!-- Flèche -->
+              <svg
+                id="langArrow"
+                class="w-4 h-4 text-white transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+
+            <!-- Dropdown -->
+            <div
+              id="langMenu"
+              class="absolute right-0 top-full mt-2 w-44 bg-white rounded-xl shadow-xl opacity-0 invisible transition-all duration-200 z-60"
+            >
+              <!-- Français -->
+              <button
+                onclick="
+                  changerLangue('fr', 'Français', './assets/images/french.png')
+                "
+                class="w-full flex items-center gap-3 px-4 py-3 rounded-t-xl hover:bg-gray-50 transition-colors"
+              >
+                <img
+                  src="./assets/images/french.png"
+                  class="h-6 w-6 rounded-full object-cover"
+                  alt="fr"
+                />
+                <span class="text-gray-700 text-sm font-medium">Français</span>
+              </button>
+
+              <!-- Séparateur -->
+              <div class="border-t border-gray-100 mx-3"></div>
+
+              <button
+                onclick="
+                  changerLangue('en', 'Anglais', './assets/images/england.svg')
+                "
+                class="w-full flex items-center gap-3 px-4 py-3 rounded-b-xl hover:bg-gray-50 transition-colors"
+              >
+                <img
+                  src="./assets/images/england.svg"
+                  class="h-6 w-6 rounded-full object-cover"
+                  alt="en"
+                />
+                <span class="text-gray-700 text-sm font-medium">Anglais</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- menu menu -->
+
+      <div class="w-screen bg-white pt-4 lg:py-1 sticky top-0 z-50 shadow-sm">
+        <div
+          class="w-9/10 lg:w-19/20 flex mx-auto justify-between items-center"
+        >
+          <!-- Logo -->
+          <img class="h-16 lg:h-19" src="./assets/images/logo.png" alt="logo" />
+
+          <!-- Navigation Desktop -->
+          <div class="hidden lg:flex">
+            <nav>
+              <ul class="flex gap-6 items-center">
+                <li>
+                  <a
+                    href="./index.html"
+                    class="hover:text-[#F88E20] transition-colors duration-300"
+                  >
+                    Accueil
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="./apropos.html"
+                    class="hover:text-[#F88E20] transition-colors duration-300"
+                  >
+                    A propos
+                  </a>
+                </li>
+
+                <!-- Services avec dropdown au hover -->
+                <li class="relative group">
+                  <button
+                    class="flex items-center gap-1 hover:text-[#F88E20] transition-colors duration-300"
+                  >
+                    Services
+                    <svg
+                      class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+
+                  <!-- Dropdown — s'ouvre au hover -->
+                  <div
+                    class="absolute left-0 top-full mt-2 w-64 bg-white rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50"
+                  >
+                    <a
+                      href="./development.html"
+                      class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 rounded-t-xl transition-colors border-b border-gray-100"
+                    >
+                      Développement d'application
+                    </a>
+
+                    <a
+                      href="./cybersecurity.html"
+                      class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 transition-colors border-b border-gray-100"
+                    >
+                      Cybersécurité / pentest
+                    </a>
+
+                    <a
+                      href="./IA.html"
+                      class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 rounded-b-xl transition-colors"
+                    >
+                      Intelligence Artificielle
+                    </a>
+                  </div>
+                </li>
+
+                <li>
+                  <a
+                    href="./porfolio.html"
+                    class="hover:text-[#F88E20] transition-colors duration-300"
+                  >
+                    PortFolio
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="./Blog.html"
+                    class="hover:text-[#F88E20] transition-colors duration-300"
+                  >
+                    Blog
+                  </a>
+                </li>
+
+                <li>
+                  <a href="./contact.html"
+                    ><button class="btn" type="button">Contact</button></a
+                  >
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+          <!-- Bouton burger mobile -->
+
+          <button
+            id="burgerBtn"
+            class="lg:hidden text-[#0647C5] cursor-pointer"
+          >
+            <i id="burgerIcon" class="fa-solid fa-bars fa-xl"></i>
+          </button>
+        </div>
+
+        <!-- Menu Mobile — caché par défaut -->
+        <div
+          id="mobileMenu"
+          class="hidden lg:hidden w-full bg-white border-t border-gray-100 shadow-lg"
+        >
+          <ul class="flex flex-col py-4 px-6 gap-1">
+            <li>
+              <a
+                href="./index.html"
+                class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors"
+              >
+                Accueil
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="./apropos.html"
+                class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors"
+              >
+                A propos
+              </a>
+            </li>
+
+            <!-- Services mobile avec dropdown au clic -->
+            <li>
+              <button
+                id="servicesMobileBtn"
+                class="w-full flex items-center justify-between py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors"
+              >
+                Services
+                <svg
+                  id="servicesMobileArrow"
+                  class="w-4 h-4 transition-transform duration-300"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+
+              <!-- Sous-menu Services mobile -->
+              <div
+                id="servicesMobileMenu"
+                class="hidden flex-col pl-4 py-2 gap-1"
+              >
+                <a
+                  href="./development.html"
+                  class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors border-b border-gray-50"
+                >
+                  Développement d'application
+                </a>
+                <a
+                  href="./cybersecurity.html"
+                  class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors border-b border-gray-50"
+                >
+                  Cybersécurité / pentest
+                </a>
+                <a
+                  href="./IA.html"
+                  class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors"
+                >
+                  Intelligence Artificielle
+                </a>
+              </div>
+            </li>
+
+            <li>
+              <a
+                href="./porfolio.html"
+                class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors"
+              >
+                PortFolio
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="./Blog.html"
+                class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors"
+              >
+                Blog
+              </a>
+            </li>
+
+            <li class="pt-2">
+              <a href="./contact.html"
+                ><button class="btn w-full" type="button">Contact</button></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- *******************************************************************************************************************************************************
+        *******************************************************************************************************************************************************
+        **********************************************************PREMIERE SECTION*****************************************************************************
+        *******************************************************************************************************************************************************
+        ******************************************************************************************************************************************************* -->
+
+    <section
+      class="h-[50vh] sm:h-[60vh] lg:h-[70vh] px-20 pt-15 pb-30 text-white"
+      style="
+        background: url(./assets/images/BLOG.jpg.jpeg) no-repeat center center;
+        background-size: cover;
+      "
+    >
+      <div class="flex flex-col gap-6" style="width: 80%">
+        <h1 class="tracking-tight font-medium text-justify uppercase">blog</h1>
+        <div class="flex gap-5 max-sm:flex-col">
+          <a href="#" class="font-semibold">Accueil</a>
+          <div class="flex">
+            <img src="./assets/images/arrow-left.png" alt="arrow left" />
+            <img src="./assets/images/arrow-left.png" alt="arrow left" />
+            <img src="./assets/images/arrow-left.png" alt="arrow left" />
+          </div>
+          <p class="uppercase">blog</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- *******************************************************************************************************************************************************
+    *******************************************************************************************************************************************************
+    **********************************************************DEUXIEME SECTION*****************************************************************************
+    *******************************************************************************************************************************************************
+    ******************************************************************************************************************************************************* -->
+
+    <section
+      class="py-10 px-5 text-center w-full sm:py-20"
+      style="background-color: #f9f6f6"
+    >
+      <h2 class="uppercase tracking-tight text-[1.8rem] lg:text-[2rem]">
+        nos articles
+      </h2>
+
+      <div class="flex gap-2 justify-center" style="margin-bottom: 20px">
+        <span class="h-1.25 lg:w-28 w-18 bg-[#0647C5]"></span>
+        <span class="h-1.25 lg:w-28 w-18 bg-[#F88E20]"></span>
+        <span class="h-1.25 lg:w-28 w-18 bg-[#0647C5]"></span>
+      </div>
+
+      <p class="max-w-300 text-center mx-auto leading[1.6] mb-7 text-[15px]">
+        Découvrez des articles, conseils pratiques et décryptages sur les sujets
+        (Cybersécurité, développement d’applications, intelligence artificielle)
+        qui façonnent le monde numérique d’aujourd’hui et de demain.
+      </p>
+
+      <div class="m-auto px-5 py-10">
+        <div class="grid-cols-1 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            class="flex flex-col bg-white cursor-pointer blog-card"
+            style="
+              overflow: hidden;
+              height: 625px;
+              padding: 15px 15px;
+              box-shadow: 0px 4px 4px 0px #00000040;
+              border-radius: 7px;
+              transition: transform 0.3s ease;
+              gap: 1px;
+            "
+          >
+            <div>
+              <img
+                src="./assets/images/68b8707737d5c.jpg.jpeg"
+                alt="deepface"
+                style="
+                  overflow-clip-margin: content-box;
+                  overflow: clip;
+                  width: 100%;
+                  height: 300px;
+                  object-fit: cover;
+                  border-radius: 5px;
+                "
+              />
+              <div
+                style="
+                  width: 100%;
+                  display: flex;
+                  justify-content: end;
+                  gap: 10px;
+                  align-content: center;
+                  color: #f88e20;
+                  margin: 20px 0 0;
+                  font-size: 14px;
+                  font-weight: 500;
+                "
+              >
+                <img src="./assets/images/date.png" alt="date-icon" />03
+                September 2025
+              </div>
+            </div>
+            <div class="" style="padding: 5px 0 0 0">
+              <h4 style="font-family: Bahnschrift; text-align: left">
+                Deepfake : Pouvez-vous faire la différence entre le vrai et le
+                faux?
+              </h4>
+              <p
+                style="
+                  font-size: 12px;
+                  font-weight: 400;
+                  text-align: justify;
+                  margin-bottom: 15px;
+                  display: -webkit-box;
+                  -webkit-line-clamp: 7;
+                  -webkit-box-orient: vertical;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                "
+              >
+                L&#039;ère numérique, propulsée par les avancées fulgurantes de
+                l&#039;intelligence artificielle (IA), a profondément transformé
+                notre rapport à l&#039;information et à la réalité. Alors que le
+                grand public s&#039;émerveille devant les possibilités créatives
+                de l’intelligence artificielle, les entreprises et institutions
+                de défense sont confrontées à une toute autre réalité : une
+                montée sans précédent de fraudes dont le deepfake. Ce terme,
+                contraction de &quot;deep learning&quot; (apprentissage profond)
+                et de &quot;fake&quot; (faux), désigne des contenus multimédias
+                (vidéos, audios, images) hyperréalistes créés ou manipulés par
+                l&#039;IA, avec des conséquences potentiellement
+                catastrophiques. Dans ce contexte, la cybersécurité ne peut plus
+                se contenter d’outils traditionnels : elle doit évoluer pour
+                répondre à cette cybermenace sophistiquée.&amp;nbsp;Le Deepfake
+                : Définition, Origine et FonctionnementLe deepfake est une
+                technique de synthèse multimédia qui utilise des algorithmes
+                d&#039;apprentissage profond pour superposer des traits faciaux,
+                des voix ou des expressions d&#039;une personne sur le corps
+                d&#039;une autre, ou pour générer des scènes et des
+                conversations qui n&#039;ont jamais eu lieu. L&#039;origine du
+                terme remonte à 2017, lorsqu&#039;un utilisateur de Reddit a
+                utilisé la technologie open source de Google pour échanger des
+                visages de célébrités sur des corps d&#039;acteurs
+                pornographiques.La création d&#039;un deepfake repose le plus
+                souvent sur des réseaux contradictoires génératifs (GAN). Un GAN
+                est composé de deux réseaux neuronaux qui
+                &quot;s&#039;affrontent&quot; : un générateur qui crée le faux
+                contenu, et un discriminateur qui tente de le distinguer
+                d&#039;un vrai. Le générateur s&#039;améliore continuellement
+                pour tromper le discriminateur, tandis que ce dernier
+                s&#039;entraîne à devenir un meilleur détective. C&#039;est ce
+                processus itératif qui aboutit à des résultats d&#039;un
+                réalisme saisissant. D&#039;autres méthodes, comme les
+                auto-encodeurs, sont également utilisées pour le remplacement de
+                visages et la création d&#039;images entièrement nouvelles. Les
+                deepfakes ont explosé récemment : plus de 500 000 vidéos et voix
+                deepfake circulaient en 2023, et ce nombre pourrait atteindre 8
+                millions en 2025.&amp;nbsp;Exemples concrets:→ À Abidjan, un
+                chef d’entreprise reçoit un message vidéo de sa fille. Elle y
+                annonce être kidnappée.C&#039;est bien le visage, la voix,
+                l&#039;expression de la fille du chef d&#039;entreprise, mais la
+                vidéo est fausse. Pourtant l’argent… lui, a bel et bien
+                disparu.→ Un appel vidéo d&#039;un patron, demandant à un
+                employé de faire urgemment un transfert d’argent. C&#039;est
+                bien la voix du patron, son visgae, ses mimiques, mais pourtant
+                ce n&#039;est pas lui, mais un cyberscriminel derrière son
+                écran.Les exemples sont légions et personne n&#039;en est
+                vraiment épargné.Opportunités et Dangers : Un Couteau à Double
+                TranchantSi les deepfakes sont majoritairement associés à des
+                utilisations malveillantes, ils ne sont pas sans avantages. Dans
+                l&#039;industrie du divertissement, ils permettent de surmonter
+                des barrières techniques et physiques. Par exemple, ils peuvent
+                permettre à des acteurs d&#039;apparaître dans des films sans
+                avoir à se déplacer, de doubler leur voix dans différentes
+                langues, ou même de &quot;ressusciter&quot; des acteurs décédés
+                pour de nouveaux rôles. La technologie a également été utilisée
+                pour des causes positives, comme la campagne contre le paludisme
+                de David Beckham où sa voix a été modifiée pour parler neuf
+                langues, ou pour redonner une voix synthétique à Val Kilmer
+                après un cancer de la gorge.Cependant, les inconvénients et les
+                dangers surpassent largement les bénéfices. Les deepfakes sont
+                une source de désinformation, d&#039;arnaques,
+                d&#039;humiliation et de diffamation.&amp;nbsp;Conséquences
+                Concrètes des DeepfakesLes deepfakes ne sont plus de simples
+                curiosités technologiques. Leurs conséquences sont réelles et
+                destructrices, touchant aussi bien les individus que les
+                organisations et la démocratie elle-même.→ Destruction de
+                réputations et extorsion : Le deepfake est une arme de
+                diffamation massive. Selon une étude de Sensity AI, 96 % des
+                deepfakes recensés sont de nature pornographique non
+                consensuelle et ciblent principalement les femmes. Ces contenus
+                sont utilisés pour les humilier, les harceler et les extorquer.
+                Les personnalités publiques, les dirigeants d&#039;entreprise et
+                même les citoyens ordinaires peuvent voir leur image et leur
+                réputation détruites en quelques heures, avec des contenus
+                viraux difficiles à effacer.→ Menaces sur la sécurité des
+                entreprises : Les deepfakes audio et vidéo sont de plus en plus
+                utilisés pour des attaques d&#039;ingénierie sociale
+                sophistiquées. En 2024, un employé d&#039;une entreprise basée à
+                Hong Kong a transféré 25 millions de dollars à des
+                cybercriminels après avoir participé à un appel vidéo avec un
+                deepfake de son directeur financier et d&#039;autres collègues.
+                Les tentatives de fraude par deepfake ont augmenté de 3 000 % en
+                2024, et plus de 10 % des entreprises ont déjà été confrontées à
+                une tentative ou une fraude avérée liée à cette technologie.→
+                Sabotage électoral et manipulation politique : Dans le domaine
+                politique, les deepfakes peuvent avoir des conséquences
+                dévastatrices. Ils sont utilisés pour propager de fausses
+                déclarations, discréditer des candidats et semer la confusion.
+                En 2024, des deepfakes audio d&#039;un candidat politique ont
+                circulé, le faisant tenir des propos qu&#039;il n&#039;avait
+                jamais prononcés. Une étude de l&#039;université d&#039;Oxford a
+                révélé que les contenus de désinformation peuvent être partagés
+                jusqu&#039;à 10 fois plus rapidement que les informations
+                vérifiées, ce qui rend la détection et le démenti presque
+                impossibles.&amp;nbsp;La Cybersécurité : Un Rempart
+                IndispensableFace à ces menaces, la cybersécurité s&#039;impose
+                comme la principale ligne de défense. Pour les entreprises comme
+                pour les particuliers, il est vital de s&#039;équiper de
+                stratégies robustes pour contrer les deepfakes.→ Sensibilisation
+                et formation : La première étape est d&#039;éduquer les employés
+                et le grand public. Une équipe informée est la meilleure
+                protection. Les formations en cybersécurité doivent mettre
+                l&#039;accent sur les indices qui peuvent révéler un deepfake :
+                clignements d&#039;yeux non naturels, synchronisation imparfaite
+                des lèvres, variations inhabituelles dans la voix et
+                incohérences dans l&#039;éclairage.→ Solutions technologiques :
+                L&#039;utilisation de logiciels de détection de deepfakes est
+                essentielle. Les entreprises doivent également renforcer leurs
+                mesures de sécurité existantes :→ Authentification multifacteur
+                (MFA) : Indispensable pour sécuriser les accès et prévenir
+                l&#039;usurpation d&#039;identité.→ Protocoles de vérification
+                stricts : Mettre en place des procédures de double vérification
+                pour toute demande de transfert d&#039;argent ou d&#039;accès à
+                des données sensibles.→ Vigilance permanente : Il est crucial de
+                vérifier la source des informations, de ne pas se fier
+                aveuglément à ce que l&#039;on voit ou entend, et de se méfier
+                des demandes urgentes ou inhabituelles.&amp;nbsp;Comment Maisoft
+                vous protège ?Chez Maisoft, nous déployons une approche robuste
+                :→ Détection basée sur IA, surveillance active et signatures
+                numériques impossibles à falsifier.→ Formation des
+                collaborateurs et simulations pour renforcer la vigilance.→ Mise
+                en place de protocoles de vérification ultra-rigoureux.→
+                Collaboration avec les services de défense pour anticiper les
+                attaques médias synthétiques.&amp;nbsp;Les deepfakes sont
+                devenus une arme redoutable entre les mains des cybercriminels.
+                Ils érodent la confiance, menacent la vie privée et facilitent
+                les fraudes à grande échelle. La cybersécurité n&#039;est pas
+                seulement une question de pare-feu et de mots de passe,
+                c&#039;est aussi une question de vigilance humaine et de
+                protection de la réalité numérique. En adoptant une approche
+                proactive et en combinant la sensibilisation, la formation et
+                l&#039;utilisation d&#039;outils de pointe, les entreprises et
+                les individus peuvent se protéger contre cette menace
+                grandissante et contribuer à un espace numérique plus sûr.
+              </p>
+              <div class="flex justify-start">
+                <div
+                  class="inline-flex"
+                  style="
+                    align-items: center;
+                    justify-content: center;
+                    background: linear-gradient(
+                      90deg,
+                      #0647c5 0%,
+                      #0954e6 100%
+                    );
+                    padding: 15px 30px;
+                    color: #fff;
+                    font-size: 1.2rem;
+                    text-decoration: none;
+                    border-radius: 100px;
+                    transition: all 0.3s ease-in;
+                    white-space: nowrap;
+                  "
+                >
+                  <a href="./blog-details1.html"
+                    ><img src="./assets/images/arrow.png" alt="arrow"
+                  /></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex flex-col bg-white cursor-pointer blog-card"
+            style="
+              overflow: hidden;
+              height: 625px;
+              padding: 15px 15px;
+              box-shadow: 0px 4px 4px 0px #00000040;
+              border-radius: 7px;
+              transition: transform 0.3s ease;
+              gap: 1px;
+            "
+          >
+            <div>
+              <img
+                src="./assets/images/688ce2cdaf039.jpg"
+                alt="deepface"
+                style="
+                  overflow-clip-margin: content-box;
+                  overflow: clip;
+                  width: 100%;
+                  height: 300px;
+                  object-fit: cover;
+                  border-radius: 5px;
+                "
+              />
+              <div
+                style="
+                  width: 100%;
+                  display: flex;
+                  justify-content: end;
+                  gap: 10px;
+                  align-content: center;
+                  color: #f88e20;
+                  margin: 20px 0 0;
+                  font-size: 14px;
+                  font-weight: 500;
+                "
+              >
+                <img src="./assets/images/date.png" alt="date-icon" />01 August
+                2025
+              </div>
+            </div>
+            <div class="" style="padding: 5px 0 0 0">
+              <h4 style="font-family: Bahnschrift; text-align: left">
+                Infostealers : ces voleurs invisibles de données qui prolifèrent
+                sur le web
+              </h4>
+              <p
+                style="
+                  font-size: 12px;
+                  font-weight: 400;
+                  text-align: justify;
+                  margin-bottom: 15px;
+                  display: -webkit-box;
+                  -webkit-line-clamp: 7;
+                  -webkit-box-orient: vertical;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                "
+              >
+                La cybersécurité est plus que jamais un enjeu majeur. Sur
+                Internet, les menaces évoluent sans cesse, mais certaines sont
+                particulièrement sournoises. C’est le cas des infostealers, ces
+                malwares capables de voler vos données personnelles sans laisser
+                de trace… ni déclencher d’alerte. Contrairement aux ransomwares,
+                bruyants et visibles, les infostealers agissent dans l’ombre.
+                C’est ce silence qui les rend si dangereux.Alors, comment
+                fonctionnent-ils ? Et surtout, comment s’en protéger
+                efficacement ? Voici ce que vous devez savoir.? Que sont les
+                infostealers ?Les infostealers (ou &quot;voleurs
+                d’informations&quot;) sont des logiciels malveillants conçus
+                pour infiltrer discrètement votre appareil — via des pièces
+                jointes piégées, des applications infectées ou de fausses mises
+                à jour — et siphonner vos données sensibles.Parmi leurs cibles
+                préférées :Les mots de passe enregistrés dans les navigateurs
+                (Chrome, Firefox, Edge…)Les coordonnées bancaires et données de
+                carteLes cookies, qui permettent l’accès automatique à certains
+                servicesEt ce n’est pas tout : certains peuvent même prendre des
+                captures d’écran, voler des documents, ou analyser des images
+                (JPG, PNG…) grâce à des moteurs OCR, comme TesseractStealer,
+                basé sur la bibliothèque open source Tesseract.En d&#039;autres
+                termes : vous pouvez être espionné pendant des semaines sans
+                vous en rendre compte — sauf si vous utilisez des outils de
+                sécurité capables de détecter ces intrus.? Un écosystème
+                cybercriminel bien organiséContrairement à ce que l’on pourrait
+                croire, tout le monde est une cible : particuliers, freelances,
+                PME, grandes entreprises…Voici comment fonctionne ce marché
+                parallèle :Les groupes de cybercriminels développent les
+                infostealers et proposent des versions &quot;clé en
+                main&quot;.D’autres hackers achètent ou louent ces malwares et
+                les diffusent via des emails malveillants, des sites douteux ou
+                des logiciels piratés.Les données collectées sont centralisées
+                sur des serveurs distants puis revendues sur le Dark Web,
+                parfois à prix d’or, selon leur valeur (portefeuilles crypto,
+                accès à des comptes pro, etc.).Certaines données servent aussi à
+                usurper des identités, faire des achats frauduleux, ou même
+                préparer d’autres attaques (comme des campagnes de phishing
+                ciblées).? Quelques infostealers tristement célèbresParmi les
+                plus redoutés :Lumma Stealer : apparu en 2022 pour cibler les
+                cryptomonnaies, il a explosé en 2024 avec un modèle SaaS
+                (malware-as-a-service). Malgré son démantèlement en mai 2025, il
+                refait déjà surface…RedLine : responsable de 56 % des vols de
+                mots de passe entre 2022 et 2023, selon une étude
+                d’Accenture.Vidar, Raccoon, et bien d’autres…L’infection par
+                infostealer a augmenté de 24 % entre 2021 et 2023. Autant dire
+                que la menace est loin d’être marginale.? Comment se protéger
+                des infostealers ? Les bons réflexesLes pirates exploitent
+                divers canaux pour diffuser leurs logiciels : e-mails, cracks
+                d’applications, publicités piégées, ou encore hébergement via
+                des plateformes légitimes.Voici 9 pratiques essentielles à
+                adopter :Utilisez un gestionnaire de mots de passe sécurisé (et
+                évitez de les stocker dans votre navigateur).Activez
+                l’authentification multifacteur (MFA) : de préférence via une
+                application comme Google Authenticator, ou une clé physique (et
+                non par SMS).Mettez à jour régulièrement vos logiciels et votre
+                système.Téléchargez uniquement depuis des sources officielles :
+                bannissez les cracks et sites douteux.Analysez les fichiers
+                suspects avec un antivirus ou un service comme VirusTotal.Ne
+                cliquez pas sur les liens suspects dans les e-mails ou
+                messages.Sauvegardez régulièrement vos données, pour limiter les
+                dégâts en cas d’attaque.Surveillez l’activité de vos comptes :
+                activez les notifications en cas de connexion
+                inhabituelle.Utilisez un compte non-administrateur pour vos
+                tâches quotidiennes, afin de limiter les privilèges en cas de
+                compromission.&amp;nbsp;Et surtout, formez-vous et formez vos
+                proches : la sensibilisation reste votre meilleure arme.?
+                Conclusion : restez vigilantLes infostealers ne font pas de
+                bruit. Ils se faufilent, collectent, et repartent avec vos
+                données les plus sensibles. Leur sophistication s’accroît chaque
+                année, et leur impact peut être dévastateur.Mais en adoptant les
+                bonnes pratiques et en restant informé, vous pouvez
+                considérablement réduire les risques. N’attendez pas d’être la
+                prochaine cible pour renforcer votre sécurité.
+              </p>
+              <div class="flex justify-start">
+                <div
+                  class="inline-flex"
+                  style="
+                    align-items: center;
+                    justify-content: center;
+                    background: linear-gradient(
+                      90deg,
+                      #0647c5 0%,
+                      #0954e6 100%
+                    );
+                    padding: 15px 30px;
+                    color: #fff;
+                    font-size: 1.2rem;
+                    text-decoration: none;
+                    border-radius: 100px;
+                    transition: all 0.3s ease-in;
+                    white-space: nowrap;
+                  "
+                >
+                  <a href="./blog-details2.html"
+                    ><img src="./assets/images/arrow.png" alt="arrow"
+                  /></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col bg-white cursor-pointer blog-card"
+            style="
+              overflow: hidden;
+              height: 625px;
+              padding: 15px 15px;
+              box-shadow: 0px 4px 4px 0px #00000040;
+              border-radius: 7px;
+              transition: transform 0.3s ease;
+              gap: 1px;
+            "
+          >
+            <div>
+              <img
+                src="./assets/images/68431f95aa38a.png"
+                alt="deepface"
+                style="
+                  overflow-clip-margin: content-box;
+                  overflow: clip;
+                  width: 100%;
+                  height: 300px;
+                  object-fit: cover;
+                  border-radius: 5px;
+                "
+              />
+              <div
+                style="
+                  width: 100%;
+                  display: flex;
+                  justify-content: end;
+                  gap: 10px;
+                  align-content: center;
+                  color: #f88e20;
+                  margin: 20px 0 0;
+                  font-size: 14px;
+                  font-weight: 500;
+                "
+              >
+                <img src="./assets/images/date.png" alt="date-icon" />01 August
+                2025
+              </div>
+            </div>
+            <div class="" style="padding: 5px 0 0 0">
+              <h4 style="font-family: Bahnschrift; text-align: left">
+                ATTAQUES ZERO-DAY : LES FAILLES INCONNUES QUI NOUS MENACENT
+              </h4>
+              <p
+                style="
+                  font-size: 12px;
+                  font-weight: 400;
+                  text-align: justify;
+                  margin-bottom: 15px;
+                  display: -webkit-box;
+                  -webkit-line-clamp: 7;
+                  -webkit-box-orient: vertical;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                "
+              >
+                Dans le monde numérique hyperconnecté d&#039;aujourd&#039;hui,
+                la sécurité est une course constante entre les développeurs qui
+                créent des logiciels et les cybercriminels qui cherchent à les
+                exploiter. Au cœur de cette bataille se trouvent les attaques
+                zero-day, un type de menace particulièrement insidieux qui
+                exploite des vulnérabilités logicielles encore inconnues des
+                éditeurs et, par conséquent, sans correctif disponible. Le terme
+                &quot;zero-day&quot; fait référence au &quot;jour zéro&quot; où
+                la vulnérabilité est découverte, et où il n&#039;y a eu
+                &quot;aucun jour&quot; pour les développeurs pour y
+                remédier.Qu&#039;est-ce qu&#039;une Vulnérabilité Zero-Day
+                ?Imaginez un château fort dont les architectes n&#039;ont jamais
+                remarqué une petite porte dérobée. Une vulnérabilité zero-day
+                est cette porte secrète dans un logiciel. C&#039;est une faille
+                de sécurité qui existe dans un programme, un système
+                d&#039;exploitation ou un matériel, mais qui n&#039;a pas encore
+                été rendue publique. Les cybercriminels, une fois qu&#039;ils
+                découvrent cette faille, peuvent l&#039;exploiter pour lancer
+                des attaques avant même que l&#039;éditeur du logiciel n&#039;en
+                ait connaissance.Comment Fonctionnent les Attaques Zero-Day ?Le
+                scénario typique d&#039;une attaque zero-day se déroule en
+                plusieurs étapes :Découverte de la faille : Un acteur
+                malveillant, souvent une équipe de cybercriminels hautement
+                qualifiés ou un État-nation, identifie une vulnérabilité
+                jusque-là inconnue dans un logiciel largement
+                utilisé.Développement de l&#039;exploit : Ils créent ensuite un
+                &quot;exploit&quot;, c&#039;est-à-dire un code ou un ensemble
+                d&#039;instructions qui tire parti de cette vulnérabilité pour
+                obtenir un accès non autorisé, exécuter du code à distance, ou
+                perturber le fonctionnement du système.Lancement de
+                l&#039;attaque : L&#039;exploit est déployé, souvent via des
+                courriels de phishing, des sites web compromis, ou des logiciels
+                malveillants, ciblant des individus ou des organisations
+                spécifiques.Exploitation de l&#039;ignorance : L&#039;attaque
+                réussit parce que les systèmes ciblés n&#039;ont pas de
+                correctif pour la vulnérabilité, et les solutions de sécurité
+                traditionnelles peuvent avoir du mal à la détecter car elle est
+                nouvelle et non répertoriée.Pourquoi les Attaques Zero-Day
+                sont-elles si Dangereuses ?Le danger principal des attaques
+                zero-day réside dans leur nature furtive et imprévisible.
+                Puisqu&#039;elles exploitent des failles inconnues, les
+                organisations n&#039;ont pas le temps de se préparer ou de
+                déployer des correctifs. Cela les rend particulièrement
+                attrayantes pour les cybercriminels qui cherchent à
+                s&#039;introduire discrètement dans des systèmes hautement
+                sécurisés. Les conséquences peuvent être dévastatrices : vol de
+                données sensibles, espionnage industriel ou étatique, sabotage
+                d&#039;infrastructures critiques, et rançongiciels.Des exemples
+                notables incluent l&#039;attaque Stuxnet qui a ciblé les
+                installations nucléaires iraniennes, utilisant plusieurs
+                vulnérabilités zero-day, ou les exploits découverts et utilisés
+                par des groupes de renseignement pour des opérations de
+                cyber-espionnage.Comment se Protéger des Attaques Zero-Day ?Face
+                à une menace aussi évasive, une protection à 100 % est
+                illusoire. Cependant, il existe des stratégies que les individus
+                et les organisations peuvent adopter pour minimiser les risques
+                :Mises à jour régulières : Bien que les mises à jour ne
+                protègent pas contre les zero-day avant leur découverte, elles
+                sont cruciales pour corriger les vulnérabilités connues.
+                Appliquez les correctifs dès qu&#039;ils sont
+                disponibles.Solutions de sécurité avancées : Investissez dans
+                des solutions de sécurité de nouvelle génération qui utilisent
+                l&#039;intelligence artificielle et l&#039;apprentissage
+                automatique pour détecter les comportements anormaux, plutôt que
+                de se fier uniquement aux signatures de menaces
+                connues.Segmentation du réseau : Isoler les parties critiques de
+                votre réseau peut limiter la propagation d&#039;une attaque
+                zero-day si une section est compromise.Principes de moindre
+                privilège : Assurez-vous que les utilisateurs et les
+                applications n&#039;ont accès qu&#039;aux ressources strictement
+                nécessaires à leurs fonctions.Sensibilisation et formation des
+                employés : La vigilance humaine reste une première ligne de
+                défense essentielle. Les employés doivent être formés pour
+                reconnaître les tentatives de phishing et les signes
+                d&#039;activités suspectes.Veille de sécurité proactive : Les
+                entreprises devraient surveiller activement les menaces et les
+                rapports de vulnérabilités pour réagir rapidement.Plans de
+                réponse aux incidents : Avoir un plan solide en place pour
+                réagir rapidement en cas d&#039;incident peut limiter les dégâts
+                d&#039;une attaque zero-day.Les attaques zero-day représentent
+                un défi constant dans le paysage de la cybersécurité. Elles nous
+                rappellent l&#039;importance d&#039;une approche multicouche de
+                la défense et d&#039;une vigilance continue. En combinant
+                technologies avancées et bonnes pratiques, nous pouvons espérer
+                réduire l&#039;impact de ces failles inconnues et renforcer
+                notre résilience face aux menaces numériques les plus
+                sophistiquées.
+              </p>
+              <div class="flex justify-start">
+                <div
+                  class="inline-flex"
+                  style="
+                    align-items: center;
+                    justify-content: center;
+                    background: linear-gradient(
+                      90deg,
+                      #0647c5 0%,
+                      #0954e6 100%
+                    );
+                    padding: 15px 30px;
+                    color: #fff;
+                    font-size: 1.2rem;
+                    text-decoration: none;
+                    border-radius: 100px;
+                    transition: all 0.3s ease-in;
+                    white-space: nowrap;
+                  "
+                >
+                  <a href="./blog-details3.html"
+                    ><img src="./assets/images/arrow.png" alt="arrow"
+                  /></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- *******************************************************************************************************************************************************************************************************
+*******************************************************************************************************************************************************************************************************
+*******************************************************************************************************************************************************************************************************
+*********************************************PAGINATION_SECTION BLOG pagination 2***********************************************************************************************************************************
+*******************************************************************************************************************************************************************************************************
+******************************************************************************************************************************************************************************************************* -->
+          <div>
+            <div
+              class="flex flex-col bg-white cursor-pointer blog-card hidden"
+              style="
+                overflow: hidden;
+                height: 625px;
+                padding: 15px 15px;
+                box-shadow: 0px 4px 4px 0px #00000040;
+                border-radius: 7px;
+                transition: transform 0.3s ease;
+                gap: 1px;
+              "
+            >
+              <div>
+                <img
+                  src="./assets/images/blog4.jpg"
+                  alt="failles"
+                  style="
+                    overflow-clip-margin: content-box;
+                    overflow: clip;
+                    width: 100%;
+                    height: 300px;
+                    object-fit: cover;
+                    border-radius: 5px;
+                  "
+                />
+                <div
+                  style="
+                    width: 100%;
+                    display: flex;
+                    justify-content: end;
+                    gap: 10px;
+                    align-content: center;
+                    color: #f88e20;
+                    margin: 20px 0 0;
+                    font-size: 14px;
+                    font-weight: 500;
+                  "
+                >
+                  <img src="./assets/images/date.png" alt="date-icon" />26 April
+                  2025
+                </div>
+              </div>
+              <div class="" style="padding: 5px 0 0 0">
+                <h4
+                  class="tracking-tighter"
+                  style="
+                    font-family: Bahnschrift;
+                    text-align: left;
+                    line-height: 1;
+                  "
+                >
+                  LES FAILLES DE SECURITE LES PLUS COURANTES SUR UN SITE WEB
+                </h4>
+                <p
+                  style="
+                    font-size: 12px;
+                    font-weight: 400;
+                    text-align: justify;
+                    margin-bottom: 15px;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 7;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                  "
+                >
+                  La sécurité des sites web est un enjeu majeur pour les
+                  entreprises et les développeurs. Les cyberattaques peuvent
+                  entraîner des fuites de données, des pertes financières et une
+                  atteinte à la réputation. Voici les failles de sécurité les
+                  plus courantes auxquelles les sites web sont confrontés, ainsi
+                  que des conseils pour les prévenir.&amp;nbsp;1. Injection SQL
+                  (SQL Injection)Description :Une injection SQL se produit
+                  lorsqu&#039;un attaquant injecte du code malveillant dans une
+                  requête SQL via des champs de formulaire non sécurisés. Cela
+                  peut permettre d&#039;accéder, modifier ou supprimer des
+                  données sensibles.Exemple :Si un site utilise une requête
+                  comme&amp;nbsp;&quot;SELECT * FROM users WHERE username =
+                  &#039;&quot; + userInput + &quot;&#039;&quot;, un attaquant
+                  peut entrer&amp;nbsp;&#039; OR
+                  &#039;1&#039;=&#039;1&amp;nbsp;pour contourner
+                  l&#039;authentification.Solution :Utiliser des requêtes
+                  paramétrées (Prepared Statements).Valider et échapper les
+                  entrées utilisateur.Limiter les privilèges de la base de
+                  données.&amp;nbsp;2. Cross-Site Scripting (XSS)Description :Le
+                  XSS permet à un attaquant d&#039;injecter des scripts
+                  malveillants (JavaScript) dans des pages web consultées par
+                  d&#039;autres utilisateurs. Ces scripts peuvent voler des
+                  cookies, rediriger vers des sites malveillants ou modifier le
+                  contenu.Types de XSS :XSS stocké&amp;nbsp;(le script est
+                  enregistré en base de données).XSS réfléchi&amp;nbsp;(le
+                  script est inclus dans une URL).XSS basé sur le
+                  DOM&amp;nbsp;(exécuté côté client).Solution :Échapper les
+                  caractères spéciaux
+                  (&amp;lt;,&amp;nbsp;&amp;gt;,&amp;nbsp;&amp;amp;, etc.)
+                  avec&amp;nbsp;htmlspecialchars()&amp;nbsp;(PHP) ou des
+                  librairies comme DOMPurify.Utiliser des en-têtes CSP (Content
+                  Security Policy).&amp;nbsp;3. Cross-Site Request Forgery
+                  (CSRF)Description :Une attaque CSRF force un utilisateur
+                  authentifié à exécuter des actions malveillantes à son insu
+                  (ex. : transfert d&#039;argent, changement de mot de
+                  passe).Implémenter des tokens CSRF uniques pour chaque
+                  session.Utiliser&amp;nbsp;SameSite&amp;nbsp;pour les
+                  cookies.Vérifier
+                  l&#039;en-tête&amp;nbsp;Referer&amp;nbsp;ou&amp;nbsp;Origin.&amp;nbsp;4.
+                  Mots de passe Faibles et Gestion des
+                  AuthentificationsDescription :Des mots de passe faibles ou une
+                  mauvaise gestion des sessions permettent aux attaquants de
+                  deviner ou voler des identifiants.Exemple :Utilisation de mots
+                  de passe
+                  comme&amp;nbsp;123456&amp;nbsp;ou&amp;nbsp;password.Stockage
+                  en clair des mots de passe en base de données.Solution
+                  :Imposer des politiques de mots de passe forts (12 caractères,
+                  majuscules, chiffres, symboles).Utiliser le hachage sécurisé
+                  (bcrypt, Argon2).Mettre en place une authentification à deux
+                  facteurs (2FA).&amp;nbsp;5. Mauvaise Configuration de la
+                  SécuritéDescription :Des erreurs de configuration (serveurs,
+                  bases de données, frameworks) peuvent exposer des données
+                  sensibles ou des fonctionnalités critiques.Exemples :Accès non
+                  restreint
+                  à&amp;nbsp;/admin.Fichiers&amp;nbsp;.env&amp;nbsp;ou&amp;nbsp;backup.sql&amp;nbsp;accessibles
+                  publiquement.Serveur avec des versions obsolètes et
+                  vulnérables.Solution :Auditer régulièrement les
+                  configurations.Désactiver les répertoires listing.Mettre à
+                  jour les logiciels et appliquer les correctifs.&amp;nbsp;6.
+                  Insecure Direct Object References (IDOR)Description :Un
+                  attaquant manipule des paramètres d&#039;URL ou des requêtes
+                  pour accéder à des ressources non autorisées (ex.
+                  :&amp;nbsp;/profile?id=123&amp;nbsp;→&amp;nbsp;/profile?id=124).Solution
+                  :Vérifier les permissions à chaque requête.Utiliser des
+                  identifiants indirects (UUID au lieu d&#039;IDs
+                  séquentiels).&amp;nbsp;7. Composants Vulnérables (Dépendances
+                  Obsolètes)Description :Les bibliothèques et frameworks
+                  utilisés peuvent contenir des vulnérabilités connues (ex. :
+                  Log4j, Heartbleed).Solution :Mettre à jour régulièrement les
+                  dépendances.Utiliser des outils comme&amp;nbsp;npm
+                  audit&amp;nbsp;ou&amp;nbsp;OWASP Dependency-Check.&amp;nbsp;
+                </p>
+                <div class="flex justify-start">
+                  <div
+                    class="inline-flex"
+                    style="
+                      align-items: center;
+                      justify-content: center;
+                      background: linear-gradient(
+                        90deg,
+                        #0647c5 0%,
+                        #0954e6 100%
+                      );
+                      padding: 15px 30px;
+                      color: #fff;
+                      font-size: 1.2rem;
+                      text-decoration: none;
+                      border-radius: 100px;
+                      transition: all 0.3s ease-in;
+                      white-space: nowrap;
+                    "
+                  >
+                    <a href="./blog-details3.html"
+                      ><img src="./assets/images/arrow.png" alt="arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="flex flex-col bg-white cursor-pointer blog-card hidden"
+              style="
+                overflow: hidden;
+                height: 625px;
+                padding: 15px 15px;
+                box-shadow: 0px 4px 4px 0px #00000040;
+                border-radius: 7px;
+                transition: transform 0.3s ease;
+                gap: 1px;
+              "
+            >
+              <div>
+                <img
+                  src="./assets/images/blog5.jpg"
+                  alt="failles"
+                  style="
+                    overflow-clip-margin: content-box;
+                    overflow: clip;
+                    width: 100%;
+                    height: 300px;
+                    object-fit: cover;
+                    border-radius: 5px;
+                  "
+                />
+                <div
+                  style="
+                    width: 100%;
+                    display: flex;
+                    justify-content: end;
+                    gap: 10px;
+                    align-content: center;
+                    color: #f88e20;
+                    margin: 20px 0 0;
+                    font-size: 14px;
+                    font-weight: 500;
+                  "
+                >
+                  <img src="./assets/images/date.png" alt="date-icon" />10 April
+                  2025
+                </div>
+              </div>
+              <div class="" style="padding: 5px 0 0 0">
+                <h4
+                  class="tracking-tighter"
+                  style="
+                    font-family: Bahnschrift;
+                    text-align: left;
+                    line-height: 1;
+                  "
+                >
+                  FLUTTER VS REACT NATIVE : QUEL FRAMEWORK CHOISIR POUR VOTRE
+                  APPLICATION MOBILE ?
+                </h4>
+                <p
+                  style="
+                    font-size: 12px;
+                    font-weight: 400;
+                    text-align: justify;
+                    margin-bottom: 15px;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 7;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                  "
+                >
+                  Flutter vs React Native : Quel framework choisir pour votre
+                  application mobile ?Le développement mobile est en pleine
+                  expansion, et choisir la bonne technologie pour créer une
+                  application performante est une étape cruciale. Deux des
+                  frameworks les plus populaires pour le développement
+                  d&#039;applications mobiles cross-platform sont Flutter et
+                  React Native. Mais lequel choisir ? Décryptons ensemble leurs
+                  avantages et inconvénients pour mieux comprendre leurs
+                  spécificités.Flutter : L&#039;écosystème de Google pour des
+                  interfaces fluidesFlutter, développé par Google, est un
+                  framework open source permettant de concevoir des applications
+                  mobiles avec un seul codebase pour Android et iOS. Il repose
+                  sur le langage Dart, et son moteur graphique basé sur Skia
+                  offre des performances remarquables.? Avantages de Flutter
+                  :Performance native : Grâce à son moteur graphique, il permet
+                  une exécution rapide et fluide.UI riche et personnalisable :
+                  Son système de widgets permet de créer des interfaces
+                  attrayantes et sur mesure.Hot Reload : Les modifications du
+                  code sont visibles en temps réel sans avoir à reconstruire
+                  l&#039;application.Communauté croissante : Soutien fort de
+                  Google et documentation très complète.⚠️ Inconvénients de
+                  Flutter :Apprentissage du langage Dart : Les développeurs
+                  habitués à JavaScript devront s&#039;adapter.Poids des
+                  applications : Les fichiers générés sont parfois plus
+                  volumineux que ceux d’autres frameworks.Moins de bibliothèques
+                  disponibles : Comparé à React Native, certaines
+                  fonctionnalités nécessitent des développements
+                  spécifiques.React Native : La puissance de JavaScript et React
+                  pour le mobileReact Native, conçu par Meta (anciennement
+                  Facebook), permet aux développeurs de créer des applications
+                  natives en utilisant JavaScript et React. Il offre une grande
+                  flexibilité et un accès direct aux API natives des
+                  plateformes.? Avantages de React Native :Utilisation de
+                  JavaScript : Un langage très populaire et largement utilisé
+                  dans le monde du développement web et mobile.Large choix de
+                  bibliothèques : Une vaste communauté contribue à son évolution
+                  rapide.Hot Reload et Fast Refresh : Permet de voir les
+                  modifications de code en direct.Interopérabilité avec le code
+                  natif : Possibilité d&#039;intégrer du code Objective-C, Swift
+                  ou Java selon les besoins.⚠️ Inconvénients de React Native
+                  :Performances parfois limitées : L&#039;interprétation du code
+                  JavaScript peut ralentir certaines opérations
+                  lourdes.Complexité des animations : Moins optimisé que Flutter
+                  pour obtenir des animations ultra-fluides.Dépendance aux
+                  modules tiers : Certaines fonctionnalités reposent sur des
+                  bibliothèques externes, parfois peu maintenues.Flutter ou
+                  React Native : Quel choix pour votre projet ?Le choix entre
+                  Flutter et React Native dépend des besoins spécifiques de
+                  votre projet :Optez pour Flutter si vous privilégiez une
+                  interface utilisateur fluide, une performance optimisée et une
+                  expérience utilisateur avancée.Préférez React Native si vous
+                  souhaitez une solution rapide et facilement intégrable à
+                  l&#039;écosystème JavaScript, surtout si votre équipe est déjà
+                  familière avec React.? Si vous êtes développeur web et que
+                  vous maîtrisez React, React Native pourrait être une
+                  transition naturelle.? Si vous démarrez un projet nécessitant
+                  une interface riche et des animations poussées, Flutter sera
+                  probablement le meilleur choix.En résumé, Flutter et React
+                  Native offrent chacun une approche puissante pour développer
+                  des applications mobiles modernes, évolutives et performantes.
+                  Le choix dépendra principalement de la performance souhaitée,
+                  de la courbe d’apprentissage et de votre expertise technique.
+                </p>
+                <div class="flex justify-start">
+                  <div
+                    class="inline-flex"
+                    style="
+                      align-items: center;
+                      justify-content: center;
+                      background: linear-gradient(
+                        90deg,
+                        #0647c5 0%,
+                        #0954e6 100%
+                      );
+                      padding: 15px 30px;
+                      color: #fff;
+                      font-size: 1.2rem;
+                      text-decoration: none;
+                      border-radius: 100px;
+                      transition: all 0.3s ease-in;
+                      white-space: nowrap;
+                    "
+                  >
+                    <a href="./blog-details3.html"
+                      ><img src="./assets/images/arrow.png" alt="arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="flex flex-col bg-white cursor-pointer blog-card hidden"
+              style="
+                overflow: hidden;
+                height: 625px;
+                padding: 15px 15px;
+                box-shadow: 0px 4px 4px 0px #00000040;
+                border-radius: 7px;
+                transition: transform 0.3s ease;
+                gap: 1px;
+              "
+            >
+              <div>
+                <img
+                  src="./assets/images/blog6.jpg"
+                  alt="failles"
+                  style="
+                    overflow-clip-margin: content-box;
+                    overflow: clip;
+                    width: 100%;
+                    height: 300px;
+                    object-fit: cover;
+                    border-radius: 5px;
+                  "
+                />
+                <div
+                  style="
+                    width: 100%;
+                    display: flex;
+                    justify-content: end;
+                    gap: 10px;
+                    align-content: center;
+                    color: #f88e20;
+                    margin: 20px 0 0;
+                    font-size: 14px;
+                    font-weight: 500;
+                  "
+                >
+                  <img src="./assets/images/date.png" alt="date-icon" />01
+                  February 2025
+                </div>
+              </div>
+              <div class="" style="padding: 5px 0 0 0">
+                <h4
+                  class="tracking-tighter"
+                  style="
+                    font-family: Bahnschrift;
+                    text-align: left;
+                    line-height: 1;
+                  "
+                >
+                  POURQUOI UNE APPLICATION SUR MESURE
+                </h4>
+                <p
+                  style="
+                    font-size: 12px;
+                    font-weight: 400;
+                    text-align: justify;
+                    margin-bottom: 15px;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 7;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                  "
+                >
+                  À l&#039;ère du numérique, les entreprises doivent constamment
+                  innover pour rester compétitives. Si les solutions logicielles
+                  standards peuvent répondre à certains besoins, elles
+                  présentent souvent des limites qui freinent la croissance.
+                  C’est pourquoi développer une application sur mesure devient
+                  une stratégie gagnante pour optimiser les processus, améliorer
+                  l’expérience client et se différencier sur le marché.1. Une
+                  Solution Parfaitement Adaptée à Vos BesoinsContrairement aux
+                  logiciels génériques, une application sur mesure est conçue
+                  exclusivement pour répondre aux spécificités de votre
+                  entreprise. Elle intègre vos workflows, vos règles métier et
+                  vos objectifs stratégiques.✅ Automatisation des tâches
+                  répétitives (gestion des stocks, facturation, CRM)✅ Interface
+                  personnalisée pour une meilleure ergonomie et productivité✅
+                  Évolutivité pour s’adapter à la croissance de l’entreprise2.
+                  Un Gain de Temps et d’EfficacitéLes solutions clés en main
+                  imposent souvent des contraintes qui ralentissent les équipes.
+                  Une application personnalisée permet :Moins de bugs et
+                  d’incompatibilitésMoins de formations longues (car adaptée à
+                  vos méthodes de travail)Intégration fluide avec vos outils
+                  existants (ERP, API, bases de données)3. Un Avantage
+                  Concurrentiel DécisifUne application unique peut devenir un
+                  véritable atout différenciant face à vos concurrents. Par
+                  exemple :Une expérience client améliorée (appli mobile dédiée,
+                  chatbot intelligent)Analyse de données en temps réel pour des
+                  décisions plus rapidesFonctionnalités exclusives que vos
+                  concurrents n’ont pas4. Une Meilleure Sécurité des DonnéesLes
+                  logiciels standards sont souvent la cible de cyberattaques car
+                  largement répandus. Une application sur mesure offre :? Un
+                  code source propriétaire (moins vulnérable aux exploits
+                  connus)? Un contrôle total sur les accès et permissions? Une
+                  conformité renforcée (RGPD, normes sectorielles)5. Un Retour
+                  sur Investissement (ROI) à Long TermeBien que le développement
+                  sur mesure représente un coût initial plus élevé, il devient
+                  bien plus rentable sur la durée :Réduction des coûts de
+                  licences (pas d’abonnements coûteux)Moins de pertes de
+                  productivité dues aux limites des logiciels
+                  standardsValorisation de l’entreprise (un outil unique peut
+                  augmenter votre valeur)Conclusion : Une Nécessité
+                  StratégiqueInvestir dans une application sur mesure n’est plus
+                  un luxe, mais une nécessité pour les entreprises qui veulent
+                  :✔ Optimiser leurs processus✔ Améliorer l’engagement client✔
+                  Rester agiles et innovantesQue vous soyez une PME ou une
+                  grande entreprise, une solution personnalisée peut transformer
+                  votre façon de travailler et vous propulser devant la
+                  concurrence.&amp;nbsp;
+                </p>
+                <div class="flex justify-start">
+                  <div
+                    class="inline-flex"
+                    style="
+                      align-items: center;
+                      justify-content: center;
+                      background: linear-gradient(
+                        90deg,
+                        #0647c5 0%,
+                        #0954e6 100%
+                      );
+                      padding: 15px 30px;
+                      color: #fff;
+                      font-size: 1.2rem;
+                      text-decoration: none;
+                      border-radius: 100px;
+                      transition: all 0.3s ease-in;
+                      white-space: nowrap;
+                    "
+                  >
+                    <a href="./blog-details3.html"
+                      ><img src="./assets/images/arrow.png" alt="arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- *******************************************************************************************************************************************************************************************************
+*******************************************************************************************************************************************************************************************************
+*******************************************************************************************************************************************************************************************************
+*********************************************PAGINATION_SECTION BLOG pagination 3***********************************************************************************************************************************
+*******************************************************************************************************************************************************************************************************
+******************************************************************************************************************************************************************************************************* -->
+          <div>
+            <div
+              class="flex flex-col bg-white cursor-pointer blog-card hidden"
+              style="
+                overflow: hidden;
+                height: 625px;
+                padding: 15px 15px;
+                box-shadow: 0px 4px 4px 0px #00000040;
+                border-radius: 7px;
+                transition: transform 0.3s ease;
+                gap: 1px;
+              "
+            >
+              <div>
+                <img
+                  src="./assets/images/6809fd2666904.jpg.jpeg"
+                  alt="failles"
+                  style="
+                    overflow-clip-margin: content-box;
+                    overflow: clip;
+                    width: 100%;
+                    height: 300px;
+                    object-fit: cover;
+                    border-radius: 5px;
+                  "
+                />
+                <div
+                  style="
+                    width: 100%;
+                    display: flex;
+                    justify-content: end;
+                    gap: 10px;
+                    align-content: center;
+                    color: #f88e20;
+                    margin: 20px 0 0;
+                    font-size: 14px;
+                    font-weight: 500;
+                  "
+                >
+                  <img src="./assets/images/date.png" alt="date-icon" />30
+                  January 2025
+                </div>
+              </div>
+              <div class="" style="padding: 5px 0 0 0">
+                <h4
+                  style="
+                    font-family: Bahnschrift;
+                    text-align: left;
+                    line-height: 1;
+                  "
+                >
+                  LE PHISHING COMMENT IDENTIFIER LES TENTATIVES
+                </h4>
+                <p
+                  style="
+                    font-size: 12px;
+                    font-weight: 400;
+                    text-align: justify;
+                    margin-bottom: 15px;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 7;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                  "
+                >
+                  Le phishing (hameçonnage) est l’une des cybermenaces les plus
+                  répandues aujourd’hui. Les pirates utilisent des e-mails, SMS
+                  ou faux sites web pour voler des données sensibles (mots de
+                  passe, coordonnées bancaires, informations
+                  professionnelles).Selon le Rapport 2023 de Verizon, 35% des
+                  violations de données commencent par une attaque de phishing.
+                  Les entreprises, en particulier les PME, sont des cibles
+                  privilégiées.Comment reconnaître une tentative de phishing et
+                  s’en protéger efficacement ?1. Qu’est-ce que le Phishing ?Le
+                  phishing est une technique d’ingénierie sociale où les
+                  cybercriminels se font passer pour une entité de confiance
+                  (banque, service informatique, fournisseur) afin de :✔ Voler
+                  des identifiants de connexion✔ Installer des logiciels
+                  malveillants (ransomware, spyware)✔ Obtenir des accès réseau
+                  pour des attaques plus larges2. Comment Reconnaître une
+                  Tentative de Phishing ?Signes d’Alerte à Surveiller? Urgence
+                  ou menace (&quot;Votre compte sera suspendu dans 24h !&quot;)?
+                  Erreurs grammaticales ou orthographiques? Expéditeur suspect
+                  (adresse presque correcte : service-client@amaz0n.com)? Liens
+                  ou pièces jointes inattendus (fichiers .exe, .zip, liens
+                  raccourcis)? Demande d’informations confidentielles (mot de
+                  passe, code OTP, RIB)Vérifier un Lien Sans CliquerSurvoler le
+                  lien (sans cliquer) pour voir l’URL réelle.Vérifier le nom de
+                  domaine (ex: paypal.com vs paypal-secure.xyz).Utiliser des
+                  outils comme VirusTotal pour analyser une URL suspecte.3.
+                  Comment Se Protéger Contre le Phishing ?Pour les Particuliers
+                  et Employés✅ Ne jamais donner ses identifiants (aucune
+                  entreprise légitime ne les demande par e-mail).✅ Activer la
+                  double authentification (2FA) pour sécuriser les comptes.✅
+                  Mettre à jour régulièrement ses logiciels (navigateurs,
+                  antivirus).✅ Signaler les e-mails suspects à son service
+                  informatique.Pour les Entreprises? Former les employés via des
+                  simulations de phishing.? Utiliser un filtre anti-spam et
+                  anti-phishing (Microsoft Defender, Mimecast).? Segmenter les
+                  accès réseau pour limiter les risques en cas d’attaque.?
+                  Sauvegarder régulièrement les données pour éviter les
+                  ransomwares.4. Que Faire en Cas d’Attaque ?Ne pas paniquer et
+                  ne pas répondre.Changer immédiatement les mots de passe
+                  compromis.Alerter son service informatique ou son banque si
+                  des données financières ont été divulguées.Signaler l’attaque
+                  à la plateforme gouvernementale .Le phishing évolue
+                  constamment, mais la sensibilisation et les bonnes pratiques
+                  réduisent considérablement les risques. En restant attentifs
+                  et en adoptant des mesures de sécurité adaptées, les
+                  entreprises et particuliers peuvent éviter de tomber dans le
+                  piège.&amp;nbsp;
+                </p>
+                <div class="flex justify-start">
+                  <div
+                    class="inline-flex"
+                    style="
+                      align-items: center;
+                      justify-content: center;
+                      background: linear-gradient(
+                        90deg,
+                        #0647c5 0%,
+                        #0954e6 100%
+                      );
+                      padding: 15px 30px;
+                      color: #fff;
+                      font-size: 1.2rem;
+                      text-decoration: none;
+                      border-radius: 100px;
+                      transition: all 0.3s ease-in;
+                      white-space: nowrap;
+                    "
+                  >
+                    <a href="./blog-details3.html"
+                      ><img src="./assets/images/arrow.png" alt="arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="flex flex-col bg-white cursor-pointer blog-card hidden"
+              style="
+                overflow: hidden;
+                height: 625px;
+                padding: 15px 15px;
+                box-shadow: 0px 4px 4px 0px #00000040;
+                border-radius: 7px;
+                transition: transform 0.3s ease;
+                gap: 1px;
+              "
+            >
+              <div>
+                <img
+                  src="./assets/images/blog4.jpg"
+                  alt="failles"
+                  style="
+                    overflow-clip-margin: content-box;
+                    overflow: clip;
+                    width: 100%;
+                    height: 300px;
+                    object-fit: cover;
+                    border-radius: 5px;
+                  "
+                />
+                <div
+                  style="
+                    width: 100%;
+                    display: flex;
+                    justify-content: end;
+                    gap: 10px;
+                    align-content: center;
+                    color: #f88e20;
+                    margin: 20px 0 0;
+                    font-size: 14px;
+                    font-weight: 500;
+                  "
+                >
+                  <img src="./assets/images/date.png" alt="date-icon" />28
+                  January 2025
+                </div>
+              </div>
+              <div class="" style="padding: 5px 0 0 0">
+                <h4
+                  style="
+                    font-family: Bahnschrift;
+                    text-align: left;
+                    line-height: 1;
+                  "
+                >
+                  CYBERSECURITE - PENTEST & RED TEAMING
+                </h4>
+                <p
+                  style="
+                    font-size: 12px;
+                    font-weight: 400;
+                    text-align: justify;
+                    margin-bottom: 15px;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 7;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                  "
+                >
+                  Pentest vs Red Teaming : quelles différences pour votre
+                  sécurité ?La cybersécurité est un domaine en constante
+                  évolution, et les menaces deviennent de plus en plus
+                  sophistiquées. Pour y faire face, les entreprises ont recours
+                  à deux approches principales : le pentest (ou test
+                  d&#039;intrusion) et le Red Teaming. Bien qu&#039;ils aient
+                  des points communs, ces deux méthodes diffèrent
+                  fondamentalement par leur portée et leur objectif.Le pentest
+                  consiste à identifier les vulnérabilités techniques d&#039;un
+                  système en simulant des attaques ciblées. L&#039;objectif est
+                  de détecter les failles exploitables et de proposer des
+                  recommandations pour les corriger. Il est souvent réalisé à
+                  des moments clés : avant un lancement, après une mise à jour,
+                  ou dans le cadre d&#039;une exigence de conformité.Un test
+                  d&#039;intrusion (pentest) suit une méthodologie structurée
+                  commençant par la préparation (définition du périmètre et des
+                  objectifs), suivie de la collecte d&#039;informations
+                  (reconnaissance passive et active), puis de l&#039;analyse des
+                  vulnérabilités (identification des failles), avant de passer à
+                  l&#039;exploitation (tentative de compromission) et enfin à la
+                  production d&#039;un rapport détaillé avec recommandations.
+                  Au-delà de cette approche technique, le Red Teaming adopte une
+                  posture offensive plus globale en simulant des attaques
+                  réalistes incluant ingénierie sociale, intrusions physiques et
+                  exploitation de failles complexes, le tout mené discrètement
+                  pour évaluer la capacité de détection et de réponse de
+                  l&#039;organisation. Alors que le pentest se concentre sur
+                  l&#039;identification des vulnérabilités, le Red Teaming
+                  évalue l&#039;efficacité globale des défenses en reproduisant
+                  les méthodes d&#039;attaquants déterminés, offrant ainsi une
+                  vision complémentaire et approfondie de la résilience sécurité
+                  d&#039;une entreprise.En bref : le pentest est un audit
+                  technique, le Red Teaming est une simulation globale
+                  d&#039;intrusion.&amp;nbsp;Le Red Teaming, quant à lui, va
+                  plus loin. Il s&#039;agit d&#039;une simulation d&#039;attaque
+                  réaliste, sur une période prolongée, pour tester non seulement
+                  les systèmes, mais aussi les processus et la réactivité des
+                  équipes de défense (Blue Team). L&#039;approche est holistique
+                  : tout est permis pour atteindre l&#039;objectif, comme un
+                  véritable cybercriminel.
+                </p>
+                <div class="flex justify-start">
+                  <div
+                    class="inline-flex"
+                    style="
+                      align-items: center;
+                      justify-content: center;
+                      background: linear-gradient(
+                        90deg,
+                        #0647c5 0%,
+                        #0954e6 100%
+                      );
+                      padding: 15px 30px;
+                      color: #fff;
+                      font-size: 1.2rem;
+                      text-decoration: none;
+                      border-radius: 100px;
+                      transition: all 0.3s ease-in;
+                      white-space: nowrap;
+                    "
+                  >
+                    <a href="./blog-details3.html"
+                      ><img src="./assets/images/arrow.png" alt="arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-2 mt-14 reveal">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+      </div>
+    </section>
+
+    <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- FOOTER  ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+    <footer
+      class="h-full w-screen relative flex flex-col bg-[url('../images/footer.png')] bg-cover"
+    >
+      <div
+        class="w-9/10 mx-auto grid lg:grid-cols-[2fr_1fr_1fr] gap-10 pt-10 items-center relative z-10"
+      >
+        <div class="space-y-5 relative">
+          <img
+            src="./assets/images/logoblanc.png"
+            alt="Maisoft logo"
+            class="h-40 w-40 object-containe"
+          />
+
+          <p class="leading-7 text-white text-lg">
+            Maisoft est une entreprise tech spécialisée dans la création de
+            solutions <br />
+            digitales innovantes, la cybersécurité offensive et l'intelligence
+            <br />
+            artificielle. Nous accompagnons les entreprises dans leur <br />
+            transformation numérique.
+          </p>
+        </div>
+
+        <div class="justify-self-center max-lg:justify-self-start">
+          <h3 class="text-xl text-nowrap text-white font-medium mb-4 mt-12">
+            Liens Rapides
+          </h3>
+          <ul
+            class="font-medium text-white space-y-2 *:hover:text-[#F88E20] transition-colors ease-in-out duration-300"
+          >
+            <li><a href="./index.html">Acceuil</a></li>
+            <li><a href="./apropos.html">A propos</a></li>
+            <li><a href="./Blog.html">Blog</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col justify-start gap-5 mt-15">
+          <h3 class="text-xl text-white font-medium self-start">Newsletter</h3>
+          <p class="text-white font-normal text-lg leading-[1.6] text-justify">
+            Inscrivez-vous à notre liste de diffusion pour obtenir les dernières
+            mises à jour et offres.
+          </p>
+          <div class="relative flex flex-col lg:flex-row">
+            <input
+              type="email"
+              placeholder="Entrez votre adresse mail"
+              class="w-77 rounded-[5px] border border-[#627AA9] bg-[#1E4184] px-7 py-3.5 text-[#BCC6DA] outline-none text-xl relative"
+            />
+            <div
+              class="bg-[#F28719] absolute right-0 top-0 h-full w-16 flex items-center justify-center rounded-r-[5px] cursor-pointer"
+            >
+              <i
+                class="fa-solid fa-paper-plane absolute"
+                style="color: white; font-size: 1.5rem"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col max-lg:items-start lg:flex-row lg:justify-between border-t-2 border-white mt-10 pt-5 lg:px-20 gap-5 text-center max-lg:px-5 relative z-10"
+      >
+        <div
+          class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4"
+        >
+          <img
+            src="./assets/images/gg_phone.png"
+            alt="phone"
+            class="lg:h-14 lg:w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center"
+          />
+          <span class="text-white text-lg font-semibold max-sm:text-sm"
+            >+237 656 33 87 56 | +237 691 80 66 17</span
+          >
+        </div>
+        <div
+          class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4"
+        >
+          <img
+            src="./assets/images/material-symbols_mail.png"
+            alt="mail"
+            class="h-14 w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center"
+          />
+          <span class="text-white text-lg font-semibold max-sm:text-sm"
+            >contact@maisoft-group.com</span
+          >
+        </div>
+        <div
+          class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4"
+        >
+          <img
+            src="./assets/images/bxs_map.png"
+            alt="map"
+            class="h-14 w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center"
+          />
+          <span class="text-white text-lg font-semibold max-sm:text-sm"
+            >Cameroun Douala Bonamouassadi - sable</span
+          >
+        </div>
+      </div>
+
+      <div class="bg-[#F57C00] z-5 relative p-7 mt-18">
+        <h4
+          class="text-white font-semibold text-center tracking-tight max-lg:text-sm"
+        >
+          © 2021 - 2026 MAISOFT - GROUP. Tous droits réservés | Design By
+          Maisoft.
+        </h4>
+      </div>
+
+      <div
+        class="absolute w-100% h-100% bg-black opacity-30 top-0 left-0 bottom-0 right-0"
+      ></div>
+    </footer>
+
+    <script>
+      document.querySelectorAll(".page-btn").forEach((btn) => {
+        if (!btn.querySelector("i")) {
+          btn.addEventListener("click", () => {
+            document
+              .querySelectorAll(".page-btn")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        }
+      });
+    </script>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+
+    <script src="./assets/js/index.js"></script>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+      integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+  </body>
+</html>

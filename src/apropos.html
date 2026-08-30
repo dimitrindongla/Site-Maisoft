@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="./assets/css/output.css">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- HEADER ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+    <header class="w-screen h-[20vh]">
+
+        <div class="w-screen h-[6vh] lg:h-[8vh] bg-[#F88E20] flex justify-between">
+            <div class="form w-4/10 lg:w-9/10 bg-[#0647C5]"></div>
+
+            <div class="flex gap-4 justify-center items-center sm:justify-end sm:pr-8 w-6/10">
+
+                <div class="flex gap-2">
+                    <img class="h-5.5 lg:h-7" src="./assets/images/facebook.png" alt="logo facebook">
+                    <img class="h-6 lg:h-7" src="./assets/images/instagram.png" alt="logo instagram">
+                </div>
+
+
+                <div class="relative">
+
+                    <button id="langBtn" class="flex items-center gap-1 cursor-pointer">
+                        <img id="langFlag" class="h-6 lg:h-8 rounded-full object-cover" src="./assets/images/french.png"
+                            alt="drapeau">
+                        <h5 class="text-white lg:hidden" id="langTextSm">Français</h5>
+                        <h4 class="text-white hidden lg:block" id="langTextLg">Français</h4>
+                        <!-- Flèche -->
+                        <svg id="langArrow" class="w-4 h-4 text-white transition-transform duration-300" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown -->
+                    <div id="langMenu"
+                        class="absolute right-0 top-full mt-2 w-44 bg-white rounded-xl shadow-xl opacity-0 invisible transition-all duration-200 z-60">
+
+                        <!-- Français -->
+                        <button onclick="changerLangue('fr', 'Français', './assets/images/french.png')"
+                            class="w-full flex items-center gap-3 px-4 py-3 rounded-t-xl hover:bg-gray-50 transition-colors">
+                            <img src="./assets/images/french.png" class="h-6 w-6 rounded-full object-cover" alt="fr">
+                            <span class="text-gray-700 text-sm font-medium">Français</span>
+                        </button>
+
+                        <!-- Séparateur -->
+                        <div class="border-t border-gray-100 mx-3"></div>
+
+                        <button onclick="changerLangue('en', 'Anglais', './assets/images/england.svg')"
+                            class="w-full flex items-center gap-3 px-4 py-3 rounded-b-xl hover:bg-gray-50 transition-colors">
+                            <img src="./assets/images/england.svg" class="h-6 w-6 rounded-full object-cover" alt="en">
+                            <span class="text-gray-700 text-sm font-medium">Anglais</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- menu menu -->
+
+        <div class="w-screen bg-white pt-4 lg:py-1 sticky top-0 z-50 shadow-sm">
+            <div class="w-9/10 lg:w-19/20 flex mx-auto justify-between items-center">
+
+                <!-- Logo -->
+                <img class="h-16 lg:h-19" src="./assets/images/logo.png" alt="logo">
+
+                <!-- Navigation Desktop -->
+                <div class="hidden lg:flex">
+                    <nav>
+                        <ul class="flex gap-6 items-center">
+
+                            <li>
+                                <a href="./index.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                                    Accueil
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./apropos.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                                    A propos
+                                </a>
+                            </li>
+
+                            <!-- Services avec dropdown au hover -->
+                            <li class="relative group">
+                                <button
+                                    class="flex items-center gap-1 hover:text-[#F88E20] transition-colors duration-300">
+
+                                    Services
+                                    <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 9l-7 7-7-7" />
+                                    </svg>
+
+                                </button>
+
+                                <!-- Dropdown — s'ouvre au hover -->
+                                <div
+                                    class="absolute left-0 top-full mt-2 w-64 bg-white rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+
+                                    <a href="./development.html"
+                                        class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 rounded-t-xl transition-colors border-b border-gray-100">
+                                        Développement d'application
+                                    </a>
+
+                                    <a href="./cybersecurity.html"
+                                        class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 transition-colors border-b border-gray-100">
+                                        Cybersécurité / pentest
+                                    </a>
+
+                                    <a href="./IA.html"
+                                        class="block px-5 py-3.5 text-sm text-gray-700 hover:text-[#F88E20] hover:bg-gray-50 rounded-b-xl transition-colors">
+                                        Intelligence Artificielle
+                                    </a>
+
+                                </div>
+                            </li>
+
+                            <li>
+                                <a href="./porfolio.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                                    PortFolio
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./Blog.html" class="hover:text-[#F88E20] transition-colors duration-300">
+                                    Blog
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./contact.html"><button class="btn" type="button">Contact</button></a>
+                            </li>
+
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Bouton burger mobile -->
+
+                <button id="burgerBtn" class="lg:hidden text-[#0647C5] cursor-pointer">
+                    <i id="burgerIcon" class="fa-solid fa-bars fa-xl"></i>
+                </button>
+
+
+            </div>
+
+            <!-- Menu Mobile — caché par défaut -->
+            <div id="mobileMenu" class="hidden lg:hidden
+              w-full bg-white
+              border-t border-gray-100
+              shadow-lg">
+
+                <ul class="flex flex-col py-4 px-6 gap-1">
+
+                    <li>
+                        <a href="./index.html"
+                            class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+                            Accueil
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./apropos.html"
+                            class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+                            A propos
+                        </a>
+                    </li>
+
+                    <!-- Services mobile avec dropdown au clic -->
+                    <li>
+                        <button id="servicesMobileBtn" class="w-full flex items-center justify-between
+                       py-3 text-gray-700 hover:text-[#F88E20]
+                       border-b border-gray-100 transition-colors">
+                            Services
+                            <svg id="servicesMobileArrow" class="w-4 h-4 transition-transform duration-300" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Sous-menu Services mobile -->
+                        <div id="servicesMobileMenu" class="hidden flex-col pl-4 py-2 gap-1">
+                            <a href="./development.html"
+                                class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors border-b border-gray-50">
+                                Développement d'application
+                            </a>
+                            <a href="./cybersecurity.html"
+                                class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors border-b border-gray-50">
+                                Cybersécurité / pentest
+                            </a>
+                            <a href="./IA.html"
+                                class="block py-2.5 text-sm text-gray-600 hover:text-[#F88E20] transition-colors">
+                                Intelligence Artificielle
+                            </a>
+                        </div>
+                    </li>
+
+                    <li>
+                        <a href="./porfolio.html"
+                            class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+                            PortFolio
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./Blog.html"
+                            class="block py-3 text-gray-700 hover:text-[#F88E20] border-b border-gray-100 transition-colors">
+                            Blog
+                        </a>
+                    </li>
+
+                    <li class="pt-2">
+                        <a href="./contact.html"><button class="btn w-full" type="button">Contact</button></a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- HERO ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+    <section
+        class="flex bg-[url('../images/about.jpg')] text-white bg-cover items-center justify-between relative h-[25vh] lg:h-[70vh]"
+        data-aos="fade-up" data-aos-duration="1000">
+
+        <div class="flex flex-col justify-center items-center gap-5 pl-15" data-aos="fade-left"
+            data-aos-duration="1200">
+
+            <h3 class="lg:text-5xl tracking-tight py-3 bg-[]">A PROPOS</h3>
+
+            <div class="flex max-lg:flex-col items-center text-white gap-3  lg:gap-5" data-aos="fade-right"
+                data-aos-duration="1400">
+
+                <a href="./index.html" class="max-lg:text-[12px]">
+                    Accueil
+                </a>
+
+                <div class="flex " data-aos="zoom-in" data-aos-duration="1500">
+                    <img src="./assets/images/arrow-left.png" alt="Back arrow">
+                    <img src="./assets/images/arrow-left.png" alt="Back arrow">
+                    <img src="./assets/images/arrow-left.png" alt="Back arrow">
+                </div>
+
+                <h5 data-aos="fade-up" data-aos-duration="1600" class="max-lg:text-[12px] tracking-tighter">A Propos
+                </h5>
+            </div>
+        </div>
+    </section>
+
+
+    <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- A PROPOS ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+    <section class="lg:py-10 w-screen max-lg:mt-20 mx-0">
+
+        <div class="h-full w-full grid lg:grid-cols-[2fr_1fr] px-8 mx-auto items-center gap-10">
+
+            <div class="left flex flex-col gap-8">
+
+                <div class="flex flex-col max-lg:justify-center max-lg:items-center">
+                    <h2 class="tracking-tight max-lg:text-2xl" data-aos="fade-down-right">A PROPOS DE MAISOFT</h2>
+                    <div class="flex h-1.25 gap-2 traits aos-init aos-animate" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="max-lg:w-20 w-35 bg-[#0647C5]"></div>
+                        <div class="max-lg:w-8 w-13 bg-[#E47808]"></div>
+                        <div class="max-lg:w-8 w-13 bg-[#0647C5]"></div>
+                    </div>
+                </div>
+
+                <div
+                    class="*:text-justify flex flex-col max-lg:justify-center max-lg:items-center gap-3 text-[#585858]">
+                    <p class="leading-8" data-aos="fade-up" data-aos-delay="300">Nous sommes plus qu'une simple
+                        entreprise technologique ; nous sommes des
+                        partenaires engagés
+                        dans la
+                        sécurité et la transformation numérique de nos clients. Spécialisés dans la cybersécurité, le
+                        développement d'applications et l’intelligence artificielle, nous mettons à votre disposition
+                        notre
+                        expertise pour naviguer dans un environnement numérique en constante évolution. Notre équipe
+                        dynamiques d'experts passionnés utilise des technologies de pointe pour développer des solutions
+                        sur
+                        mesure qui répondent de manière précise aux défis uniques de chaque client.</p>
+
+                    <p class="leading-8" data-aos="fade-up" data-aos-delay="400">Notre engagement va au-delà de la
+                        simple fourniture de services : nous sommes
+                        des partenaires
+                        dévoués
+                        à votre sécurité et à votre transformation numérique. Avec nos spécialités en cybersécurité,
+                        développement d’applications et intelligence artificielle, nous vous aidons à naviguer dans un
+                        monde
+                        numérique en constante évolution. Notre équipe dynamique d'experts passionnés met à votre
+                        disposition des technologies de pointe pour créer des solutions sur mesure, parfaitement
+                        adaptées à
+                        vos défis uniques.</p>
+                </div>
+
+                <div class="flex gap-6 max-lg:flex-col lg:flex-row lg:gap-4">
+                    <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+                        <a href="#" class="btn-primary max-md:w-full ">
+                            Contactez - Nous <img class="bg-white h-7 w-7 rounded-sm" src="./assets/images/phone.png"
+                                alt="bouton">
+                        </a>
+                    </div>
+
+                    <div class="flex items-center lg:justify-center" data-aos="fade-left">
+                        <div><i class="fa-regular fa-circle-user fa-2xl text-[#E47808]"></i></div>
+                        <div>
+                            <p class="font-semibold">Avez vous des questions?</p>
+                            <p class="font-semibold text-sm">+237 656 33 87 56</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right max-lg:pl-15 hidden sm:block mx-auto" data-aos="fade-left">
+                <img class="w-full" src="./assets/images/Apropos.png" alt="">
+            </div>
+
+            <div class="right sm:hidden mx-auto" data-aos="fade-left">
+                <img class="w-full" style="width: 90vw;" src="./assets/images/Apropos.png" alt="">
+            </div>
+        </div>
+
+    </section>
+
+
+    <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- BESOIN PENTEST  ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+
+    <section class="w-screen">
+
+        <div class="max-lg:w-19/20 max-lg:mx-auto lg:py-15 lg:-mt-10 " data-aos="fade-up" data-aos-delay="1000">
+
+            <div class="bg-[url('../images/img.png')] bg-cover w-full lg:h-[60vh] rounded-lg">
+
+                <div class="p-2 md:p-10 flex flex-col gap-8 max-lg:justify-center max-lg:items-center ">
+
+                    <div class="flex flex-col gap-6">
+                        <h2 class="font-bold max-md:text-xl text-white">
+                            Besoin d’un <span class="text-[#F88E20]">Pentest?</span>
+                        </h2>
+
+                        <h4 class=" text-white">
+                            Notre équipe de Red Teaming s’en occupe
+                        </h4>
+                    </div>
+
+                    <p class=" text-white text-justify w-full px-2 lg:w-2/5 max-lg:text[12px]">
+                        Identifier proactivement les vulnérabilités de sécurité dans votre système via des simulations
+                        d'attaques pour évaluer vos
+                        défenses et recommander des améliorations, afin de prévenir les intrusions malveillantes.
+                    </p>
+
+                    <div class="flex gap-4 max-sm:flex-col" data-aos="fade-up" data-aos-delay="1200">
+                        <a href="cybersecurity.html">
+                            <button
+                                class="border-2 border-white text-white text-md py-4 px-8 rounded-md hover:bg-white hover:text-black bottom-10">
+                                En savoir plus
+                            </button>
+                        </a>
+                        <a href="./contact.html">
+                            <button
+                                class="bg-[linear-gradient(90deg,#F68C1E,#E47808)] hover:bg-[linear-gradient(90deg,#E47808,#F68C1E)] hover:shadow-[0px_4px_12px_rgba(248,142,32,0.4)] text-white text-md py-4 px-8 transition-all rounded-md hover:-translate-y-0.5 ease duration-300">
+                                Nous contacter
+                            </button>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- SERVICES  ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+
+    <section class="w-screen py-6">
+
+        <div class="container mx-auto">
+
+            <div class="flex flex-col gap-2">
+                <h2 class="font-semibold text-center uppercase max-lg:text-[30px]" data-aos="fade-up"
+                    data-aos-delay="600">Nos services
+                </h2>
+                <div class="flex gap-1.5 justify-center mb-6" data-aos="fade-up" data-aos-delay="800">
+                    <div class="max-lg:w-20 w-31 h-1 bg-[#0647C5]"></div>
+                    <div class="w-31 max-lg:w-20 h-1 bg-[#F88E20]"></div>
+                    <div class="w-31 max-lg:w-20 h-1 bg-[#0647C5]"></div>
+                </div>
+            </div>
+
+            <p class="text-lg font-medium text-center text-[#333] pb-10 max-lg:px-2" data-aos="fade-up"
+                data-aos-delay="1000">
+                Nous bâtissons le futur numérique à travers des solutions
+                technologiques de pointe, en anticipant les besoins de demain. Nous
+                offrons des services sur mesure qui répondent strictment aux besoins
+                de vos entreprises et organisations.
+            </p>
+        </div>
+
+        <div class="mx-auto max-sm:w-8/10 w-9/10 justify-center grid lg:grid-cols-3 gap-5 pb-10">
+
+            <!-----cybersecurite----->
+
+            <a href="./cybersecurity.html">
+
+                <div class="group overflow-hidden" data-aos="zoom-in" data-aos-delay="500">
+
+                    <div>
+                        <img src="./assets/images/cyber.png" alt=""
+                            class=" w-full h-97.5 object-cover rounded-md group-hover:scale-110 transition duration-300 group-hover:rounded-md">
+                    </div>
+
+                    <div class="pt-15.5 pb-4 px-3 -mt-30 mx-2.5 relative text-left bg-white rounded-md shadow-lg h-75">
+
+                        <div
+                            class="absolute -top-6.25 right-3.75 w-12.5 h-12.5 bg-[#F88E20] rounded-full flex justify-center items-center shadow[0_4px_12px_rgba(0,0,0,0.15)]">
+                            <img src="./assets/images/cyber_1.png" alt="icon" class="w-8 h-8">
+                        </div>
+
+                        <div class="flex flex-col gap-4 max-sm:gap-7 max-sm:px-5">
+                            <h3 class="text-md font-bold uppercase max-sm:text-sm max-sm:tracking-tight">Cybersécurité -
+                                Red Teaming</h3>
+                            <p class="text-justify tracking-wide max-sm:text-sm">Notre équipe de spécialistes simule des
+                                attaques
+                                réelles pour identifier les vulnérabilités de votre système,
+                                infrastructure et application.
+                            </p>
+
+                            <div>
+                                <button class="inline-flex items-center justify-center px-7 py-4 max-sm:py-2 bg-[#0647C5] text-white rounded-[100px]
+                                 hover:bg-[#F88E20] transition duration[0.3s] ease-in">
+                                    <img src="./assets/images/arrow.png" alt="Arrow" class="w-8 h-4">
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </a>
+
+            <!-- Service 2 -->
+
+            <a href="development.html">
+
+                <div class="group overflow-hidden" data-aos="zoom-in" data-aos-delay="600">
+                    <div>
+                        <img src="./assets/images/code.jpg.jpeg" alt=""
+                            class=" w-full h-97.5 object-cover rounded-md group-hover:scale-110 transition duration-300">
+                    </div>
+
+                    <div class="pt-15.5 pb-4 px-3 -mt-30 mx-2.5 relative text-left bg-white rounded-md shadow-lg h-75">
+                        <div
+                            class="absolute -top-6.25 right-3.75 w-12.5 h-12.5 bg-[#F88E20] rounded-full flex justify-center items-center shadow[0_4px_12px_rgba(0,0,0,0.15)]">
+                            <img src="./assets/images/codes.png" alt="icon" class="w-8 h-8">
+                        </div>
+
+                        <div class="flex flex-col gap-7 max-sm:gap-7 max-sm:px-5">
+                            <h3 class="text-md font-bold uppercase max-sm:text-sm max-sm:tracking-tight">Développement
+                                d'applications</h3>
+                            <p class="text-justify tracking-wide max-sm:text-sm">
+                                Nous concevons des applications web et mobile sur mesure pour répondre à vos besoins
+                                spécifiques.
+                            </p>
+
+                            <div>
+                                <button class="inline-flex items-center justify-center px-7 py-4 bg-[#0647C5] text-white rounded-[100px]
+                                  hover:bg-[#F88E20] transition duration[0.3s] ease-in">
+                                    <img src="./assets/images/arrow.png" alt="Arrow" class="w-8 h-4">
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </a>
+
+            <!-- Service 3 -->
+            <a href="./IA.html">
+
+                <div class="group overflow-hidden" data-aos="zoom-in" data-aos-delay="700">
+                    <div>
+                        <img src="./assets/images/ia.png" alt=""
+                            class=" w-full h-97.5 object-cover rounded-md group-hover:scale-110 transition duration-300">
+                    </div>
+
+                    <div class="pt-15.5 pb-4 px-3 -mt-30 mx-2.5 relative text-left bg-white rounded-md shadow-lg h-75">
+                        <div
+                            class="absolute -top-6.25 right-3.75 w-12.5 h-12.5 bg-[#F88E20] rounded-full flex justify-center items-center shadow[0_4px_12px_rgba(0,0,0,0.15)]">
+                            <img src="./assets/images/ai.png" alt="icon" class="w-8 h-8">
+                        </div>
+
+                        <div class="flex flex-col gap-7 max-sm:gap-7 max-sm:px-5">
+
+                            <h3 class="text-md font-bold uppercase max-sm:text-sm max-sm:tracking-tight">Intelligence
+                                Artificielle</h3>
+
+                            <p class="text-justify tracking-wide max-sm:text-sm"> Nous intégrons des solutions d'IA pour
+                                booster
+                                vos performances, automatiser
+                                vos tâches complexes et exploiter pleinement vos données.
+                            </p>
+
+                            <div>
+                                <button class="inline-flex items-center justify-center px-7 py-4 bg-[#0647C5] text-white rounded-[100px]
+                              hover:bg-[#F88E20] transition duration-300 ease-in">
+                                    <img src="./assets/images/arrow.png" alt="Arrow" class="w-8 h-4">
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </section>
+
+    <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- METHODOLOGIE ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+    <section
+        class="w-screen mb-8 bg-[url('../images/illus.jpg')] bg-cover text-white lg:p-[60px_0px_120px] relative before:content-['']  before:opacity-40 before:absolute before:z-5 before:h-full before:w-full before:top-0 before:bg-black max-lg:[50px_10px]"
+        data-aos="fade-up" data-aos-duration="1200">
+
+        <div class="w-3/5 flex flex-col gap-12 lg:ml-28 relative z-10 justify-self-start max-lg:w-4/5 max-sm:w-19/20">
+
+
+            <h3 data-aos="fade-up" data-aos-duration="1000" class="lg:text-4xl uppercase font-sans tracking-tighter">
+                <span class="text-[#F88E20]">Notre méthodologie s'articule autour de </span>
+                référentiels internationalement reconnus
+            </h3>
+
+            <div class="*:font-sans flex flex-col justify-start items-start gap-5">
+                <p class="flex items-center justify-center" data-aos="fade-left" data-aos-duration="1200"
+                    data-aos-delay="100">
+                    <img src="./assets/images/check.png" alt="">
+                    <span>L'OWASP (Open Web Application Security Project) pour l'évaluation des applications web et
+                        mobiles</span>
+                </p>
+                <p class="flex justify-center items-center" data-aos="fade-left" data-aos-duration="1200"
+                    data-aos-delay="200">
+                    <img src="./assets/images/check.png" alt="">
+                    <span>Le NIST (National Institute of Standards and Technology) pour l'alignement avec les standards
+                        gouvernementaux de sécurité</span>
+                </p>
+                <p class="flex justify-center items-center" data-aos="fade-left" data-aos-duration="1200"
+                    data-aos-delay="300">
+                    <img src="./assets/images/check.png" alt="">
+                    <span>L'OSSTMM (Open Source Security Testing Methodology Manual) pour garantir une couverture
+                        complète des vecteurs d'attaque potentiels</span>
+                </p>
+            </div>
+
+            <div class="flex gap-4 max-sm:flex-col" data-aos="fade-up" data-aos-delay="1200">
+                <a href="./contact.html">
+                    <button
+                        class="border-2 border-white text-white text-md py-4 px-8 rounded-md hover:bg-white hover:text-black bottom-10">
+                        Nous contacter
+                    </button>
+                </a>
+                <a href="./contact.html">
+                    <button
+                        class="bg-[linear-gradient(90deg,#F68C1E,#E47808)] hover:bg-[linear-gradient(90deg,#E47808,#F68C1E)] hover:shadow-[0px_4px_12px_rgba(248,142,32,0.4)] text-white text-md py-4 px-8 transition-all rounded-md hover:-translate-y-0.5 ease duration-300">
+                        Obtenir plus d'informations
+                    </button>
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- PARTENAIRES  ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+
+    <section class="bg-white px-4">
+        <div class="w-screen mx-auto px-4 text-center">
+
+            <h2 class="mb-2 text-4xl font-medium text-black">
+                Ils nous ont fait confiance
+            </h2>
+            <div class="flex gap-2 justify-center mb-4">
+                <span class="h-1.25 bg-[#0647C5] w-28"></span>
+                <span class="h-1.25 bg-[#F88E20] w-28"></span>
+                <span class="h-1.25 bg-[#0647C5] w-28"></span>
+            </div>
+            <p class="text-[#414141] mx-auto text-lg font-semibold">
+                Rejoignez notre réseau de partenaires et développez votre activité
+                grâce à des outils performants et un accompagnement sur mesure.
+            </p>
+        </div>
+        <div
+            class="mt-12 overflow-hidden h-60 max-sm:h-30 px-7 border border-gray-300 rounded-lg mb-10 content-center inset-shadow-[0_3px_3px_rgba(0,0,0,0.1)]">
+            <div id="partnersTrack"
+                class="flex gap-8 px-5 py-4 md:px-10 lg:px-0 overflow-x-auto no-scrollbar scroll-smooth content-center *:hover:scale-110 transition-transform ease-in-out duration-400 *:cursor-pointer">
+                <img src="../src/assets/images/p6.png" alt="Get Smarter"
+                    class="border border-gray-300 h-32 w-98 max-lg:h-16 max-lg:w-49 object-contain" />
+                <img src="../src/assets/images/p4.png" alt="Orange"
+                    class="border border-gray-300 h-32 w-98 max-lg:h-16 max-lg:w-49 object-contain" />
+                <img src="../src/assets/images/p1.png" alt="RET-SERV"
+                    class="border border-gray-300 h-32 w-98 max-lg:h-16 max-lg:w-49 object-contain" />
+                <img src="../src/assets/images/p2.png" alt="Tradex"
+                    class="border border-gray-300 h-32 w-98 max-lg:h-16 max-lg:w-49 object-contain" />
+                <img src="../src/assets/images/p5.png" alt="Hospital"
+                    class="border border-gray-300 h-32 w-98 max-lg:h-16 max-lg:w-49 object-contain" />
+                <img src="../src/assets/images/p3.png" alt="Hospital"
+                    class="border border-gray-300 h-32 w-98 max-lg:h-16 max-lg:w-49 object-contain" />
+                <img src="../src/assets/images/partenaire7.png" alt="Orange"
+                    class="border border-gray-300 h-32 w-98 max-lg:h-16 max-lg:w-49 object-contain" />
+                <img src="../src/assets/images/partenaire8.png" alt="RET-SERV"
+                    class="border border-gray-300 h-32 w-98 max-lg:h-16 max-lg:w-49 object-contain" />
+                <img src="../src/assets/images/partenaire5.png" alt="Tradex"
+                    class="border border-gray-300 h-32 w-98 max-lg:h-16 max-lg:w-49 object-contain" />
+                <img src="../src/assets/images/itrade.png" alt="Hospital"
+                    class="border border-gray-300 h-32 w-98 max-lg:h-16 max-lg:w-49 object-contain" />
+                <img src="../src/assets/images/penja.png" alt="Hospital"
+                    class="border border-gray-300 h-32 w-98 max-lg:h-16 max-lg:w-49 object-contain" />
+            </div>
+        </div>
+    </section>
+
+
+    <!---------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------- FOOTER  ------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------->
+
+
+    <footer class=" h-full w-screen relative flex flex-col bg-[url('../images/footer.png')] bg-cover">
+
+        <div class="w-9/10 mx-auto grid lg:grid-cols-[2fr_1fr_1fr] gap-10 pt-10 items-center relative z-10">
+
+            <div class="space-y-5 relative">
+                <img src="./assets/images/logoblanc.png" alt="Maisoft logo" class="h-40 w-40 object-containe" />
+
+                <p class="leading-7 text-white text-lg">
+                    Maisoft est une entreprise tech spécialisée dans la création de
+                    solutions <br> digitales innovantes, la cybersécurité offensive et
+                    l'intelligence <br> artificielle. Nous accompagnons les entreprises dans
+                    leur <br> transformation numérique.
+                </p>
+
+            </div>
+
+            <div class="justify-self-center max-lg:justify-self-start">
+                <h3 class="text-xl text-nowrap text-white font-medium mb-4 mt-12">
+                    Liens Rapides
+                </h3>
+                <ul
+                    class="font-medium text-white space-y-2 *:hover:text-[#F88E20] transition-colors ease-in-out duration-300">
+                    <li><a href="./index.html">Acceuil</a></li>
+                    <li><a href="./apropos.html">A propos</a></li>
+                    <li><a href="./Blog.html">Blog</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col justify-start gap-5 mt-15 ">
+                <h3 class="text-xl text-white font-medium self-start">Newsletter</h3>
+                <p class="text-white font-normal text-lg leading-[1.6] text-justify">
+                    Inscrivez-vous à notre liste de diffusion pour obtenir les dernières
+                    mises à jour et offres.
+                </p>
+                <div class="relative flex flex-col lg:flex-row">
+                    <input type="email" placeholder="Entrez votre adresse mail"
+                        class="w-77 rounded-[5px] border border-[#627AA9] bg-[#1E4184] px-7 py-3.5 text-[#BCC6DA] outline-none text-xl relative" />
+                    <div
+                        class="bg-[#F28719] absolute right-0 top-0 h-full w-16 flex items-center justify-center rounded-r-[5px] cursor-pointer">
+                        <i class="fa-solid fa-paper-plane absolute" style="color: white; font-size: 1.5rem"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="flex flex-col max-lg:items-start lg:flex-row lg:justify-between border-t-2 border-white mt-10 pt-5 lg:px-20 gap-5 text-center max-lg:px-5 relative z-10">
+
+            <div class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4">
+                <img src="./assets/images/gg_phone.png" alt="phone"
+                    class="lg:h-14 lg:w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center" />
+                <span class="text-white text-lg font-semibold max-sm:text-sm">+237 656 33 87 56 | +237 691 80 66
+                    17</span>
+            </div>
+            <div class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4">
+                <img src="./assets/images/material-symbols_mail.png" alt="mail"
+                    class="h-14 w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center" />
+                <span class="text-white text-lg font-semibold max-sm:text-sm">contact@maisoft-group.com</span>
+            </div>
+            <div class="max-lg:flex max-lg:justify-center max-lg:items-center max-lg:gap-4">
+                <img src="./assets/images/bxs_map.png" alt="map"
+                    class="h-14 w-14 max-lg:h-10 max-lg:w-10 bg-white rounded-full p-2 mb-4 justify-self-center" />
+                <span class="text-white text-lg font-semibold max-sm:text-sm">Cameroun Douala Bonamouassadi -
+                    sable</span>
+            </div>
+        </div>
+
+        <div class="bg-[#F57C00] z-5 relative p-7 mt-18">
+            <h4 class="text-white font-semibold text-center tracking-tight max-lg:text-sm">
+                © 2021 - 2026 MAISOFT - GROUP. Tous droits réservés | Design By
+                Maisoft.
+            </h4>
+        </div>
+
+        <div class="absolute w-100% h-100% bg-black opacity-30 top-0 left-0 bottom-0 right-0"></div>
+    </footer>
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+    <script src="./assets/js/index.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+        integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</body>
+
+</html>
